@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>alithea.AI Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1a6aff",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#0f1623",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1.25rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-sidebar {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 
+                0 8px 32px 0 rgba(31, 38, 135, 0.07),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(20px) saturate(160%);
+            -webkit-backdrop-filter: blur(20px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 
+                0 4px 24px rgba(0, 0, 0, 0.02),
+                inset 0 0 20px rgba(255, 255, 255, 0.2);
+            border-radius: 1.25rem;
+        }
+        .liquid-button {
+            position: relative;
+            background: linear-gradient(135deg, #1a6aff 0%, #0055ff 100%);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+        }
+        .liquid-button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+        }
+        .liquid-button:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 24px rgba(26, 106, 255, 0.35);
+        }
+
+        /* Nav Transitions */
+        .nav-container { position: relative; }
+        .nav-indicator {
+            position: absolute;
+            height: 48px;
+            background: linear-gradient(135deg, #1a6aff 0%, #0055ff 100%);
+            border-radius: 9999px;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 0;
+            pointer-events: none;
+            box-shadow: 0 8px 20px rgba(26, 106, 255, 0.2);
+        }
+        .nav-item {
+            position: relative;
+            z-index: 1;
+            transition: color 0.4s ease;
+        }
+        .nav-item.active { color: white; }
+        .nav-item.active .material-symbols-outlined { font-variation-settings: 'FILL' 1; }
+
+        /* Liquid Charts */
+        .liquid-gauge {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #1a6aff 0%, #1a6aff 64%, transparent 64%, transparent 100%);
+            mask-image: radial-gradient(transparent 58%, black 60%);
+            -webkit-mask-image: radial-gradient(transparent 58%, black 60%);
+            filter: drop-shadow(0 0 10px rgba(26, 106, 255, 0.3));
+            animation: rotateGauge 1.5s ease-out forwards;
+        }
+        @keyframes rotateGauge {
+            from { transform: rotate(-90deg) scale(0.9); opacity: 0; }
+            to { transform: rotate(0deg) scale(1); opacity: 1; }
+        }
+
+        .chart-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawPath 2s ease-out forwards;
+        }
+        @keyframes drawPath {
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* Shimmer Loading State */
+        .shimmer {
+            background: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.6) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .liquid-blob {
+            position: absolute;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.35;
+            transition: all 2s ease;
+        }
+
+        /* View Switching Transitions */
+        .view-content {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .view-hidden {
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            display: none;
+        }
+
+        .glass-highlight:hover::before {
+            left: 100%;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen overflow-hidden">
+<!-- Background Blobs -->
+<div class="liquid-blob bg-primary w-[600px] h-[600px] top-[-10%] left-[-5%] rounded-full" id="blob1"></div>
+<div class="liquid-blob bg-blue-400 w-[500px] h-[500px] bottom-[10%] right-[-5%] rounded-full" id="blob2"></div>
+<div class="flex h-screen p-4 gap-4">
+<!-- Sidebar -->
+<aside class="w-72 glass-sidebar rounded-[2rem] flex flex-col justify-between p-7">
+<div class="flex flex-col gap-10">
+<div class="flex items-center gap-3 px-2">
+<div class="w-11 h-11 liquid-button rounded-xl flex items-center justify-center text-white shadow-lg">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight">alithea.AI</h1>
+</div>
+<nav class="nav-container flex flex-col gap-2" id="sidebar-nav">
+<div class="nav-indicator" id="nav-indicator"></div>
+<a class="nav-item active flex items-center gap-3 px-5 py-3.5 rounded-full" data-view="dashboard" href="#" onclick="switchView(this)">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-semibold text-sm">Dashboard</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-5 py-3.5 rounded-full text-slate-600 hover:text-primary transition-all" data-view="text" href="#" onclick="switchView(this)">
+<span class="material-symbols-outlined">description</span>
+<span class="font-medium text-sm">Text Detection</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-5 py-3.5 rounded-full text-slate-600 hover:text-primary transition-all" data-view="image" href="#" onclick="switchView(this)">
+<span class="material-symbols-outlined">image</span>
+<span class="font-medium text-sm">Image Detection</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-5 py-3.5 rounded-full text-slate-600 hover:text-primary transition-all" data-view="history" href="#" onclick="switchView(this)">
+<span class="material-symbols-outlined">history</span>
+<span class="font-medium text-sm">History</span>
+</a>
+<div class="my-4 border-t border-slate-200/40"></div>
+<a class="nav-item flex items-center gap-3 px-5 py-3.5 rounded-full text-slate-600 hover:text-primary transition-all" data-view="profile" href="#" onclick="switchView(this)">
+<span class="material-symbols-outlined">person</span>
+<span class="font-medium text-sm">Profile</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-5 py-3.5 rounded-full text-slate-600 hover:text-primary transition-all" data-view="settings" href="#" onclick="switchView(this)">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium text-sm">Settings</span>
+</a>
+</nav>
+</div>
+<div class="p-5 glass-card !bg-white/40 !border-white/30">
+<p class="text-[10px] uppercase tracking-widest font-bold text-primary/70 mb-1">Current Plan</p>
+<p class="text-sm font-bold mb-3">Pro Researcher</p>
+<div class="w-full bg-slate-200/50 rounded-full h-1.5 mb-2 overflow-hidden">
+<div class="bg-primary h-1.5 rounded-full w-[75%] transition-all duration-1000"></div>
+</div>
+<p class="text-[10px] text-slate-500">750/1000 requests used</p>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col overflow-hidden">
+<header class="h-20 flex items-center justify-between px-10 glass-sidebar rounded-[2rem] mb-4">
+<div>
+<h2 class="text-2xl font-extrabold text-slate-900 tracking-tight" id="view-title">Dashboard</h2>
+<p class="text-xs text-slate-500 font-medium" id="view-subtitle">Analyze your content with precision.</p>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative w-80">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+<input class="w-full pl-12 pr-4 py-2.5 bg-white/40 backdrop-blur-md rounded-full border-none focus:ring-2 focus:ring-primary/20 text-sm placeholder:text-slate-400 transition-all" placeholder="Search detections..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<button class="w-10 h-10 bg-white/40 backdrop-blur-md border border-white/40 rounded-full flex items-center justify-center text-slate-600 hover:bg-white/60 transition-all hover:scale-105 active:scale-95 relative">
+<span class="material-symbols-outlined text-xl">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+</button>
+<div class="w-10 h-10 rounded-full border-2 border-white shadow-sm overflow-hidden bg-slate-200 cursor-pointer hover:scale-105 transition-transform" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDHvyzN82cFKbrb0dzxY5nwFX-ufsII0jomLl7IuObME_0qaTp17GcAZ4oQD1praj5DUTvi8E_4bgS7SWit3EzHGr_PV2r-wuMobVTrKDeZ_xdBqCxaHomCcODEs7GTOS74wYCpDNqBxkTasSYwWwu1joa4BKUU1i8Jidq39kORm88p8NbThvoswfc9rEst8zTAT7wI8fXXGY-3dTP-jLeyok0XHIwJi0o8r2epK5TFTKW5O5AukzCqlQIBbAmOllOVuoK3pL_2RwY'); background-size: cover;"></div>
+</div>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto pr-2 custom-scrollbar" id="content-container">
+<!-- Dashboard View -->
+<div class="view-content grid grid-cols-12 gap-6 pb-4" id="view-dashboard">
+<div class="col-span-12 lg:col-span-8 glass-card p-8 flex flex-col md:flex-row gap-6 items-center justify-between">
+<div class="max-w-md">
+<h3 class="text-xl font-bold mb-1.5">New Content Analysis</h3>
+<p class="text-sm text-slate-500 leading-relaxed">Instantly detect AI generated patterns in text or images using our neural engine.</p>
+</div>
+<div class="flex gap-4">
+<button class="liquid-button text-white px-7 py-3.5 rounded-full font-bold flex items-center gap-2 shadow-lg">
+<span class="material-symbols-outlined text-lg">text_snippet</span>
+                            Detect Text
+                        </button>
+<button class="bg-slate-900 text-white px-7 py-3.5 rounded-full font-bold flex items-center gap-2 hover:bg-slate-800 hover:scale-[1.05] transition-all active:scale-95 shadow-lg">
+<span class="material-symbols-outlined text-lg">add_a_photo</span>
+                            Detect Image
+                        </button>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-4 glass-card p-8 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-6">
+<h3 class="text-xl font-bold">Daily Stats</h3>
+<span class="bg-green-100/60 backdrop-blur-sm text-green-700 text-[10px] font-bold px-2.5 py-1 rounded-full">+12% vs Yesterday</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="text-xs font-semibold text-slate-400 mb-1">Total Analyses</p>
+<p class="text-3xl font-black text-slate-900 tracking-tight">1,284</p>
+</div>
+<div>
+<p class="text-xs font-semibold text-slate-400 mb-1">Avg Confidence</p>
+<p class="text-3xl font-black text-slate-900 tracking-tight">98.2%</p>
+</div>
+</div>
+<div class="mt-6 flex gap-1.5">
+<div class="h-1.5 flex-1 bg-primary rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary rounded-full"></div>
+<div class="h-1.5 flex-1 bg-slate-200/50 rounded-full"></div>
+</div>
+</div>
+<!-- Liquid Area Chart -->
+<div class="col-span-12 lg:col-span-7 glass-card p-8 overflow-hidden relative">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-xl font-bold">Detection Velocity</h3>
+<div class="flex gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span class="text-[10px] font-bold text-slate-400 uppercase">Weekly Traffic</span>
+</div>
+</div>
+<div class="h-64 w-full relative">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 400 150">
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#1a6aff" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#1a6aff" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path class="chart-path" d="M0,150 C50,140 100,60 150,80 C200,100 250,20 300,50 C350,80 400,40 400,40" fill="none" stroke="#1a6aff" stroke-width="3"></path>
+<path class="chart-path opacity-50" d="M0,150 C50,140 100,60 150,80 C200,100 250,20 300,50 C350,80 400,40 400,40 L400,150 L0,150 Z" fill="url(#chartGradient)"></path>
+</svg>
+</div>
+</div>
+<!-- Liquid Ring Gauge -->
+<div class="col-span-12 lg:col-span-5 glass-card p-8 flex flex-col items-center justify-center">
+<h3 class="text-xl font-bold mb-8 self-start">Overall Accuracy</h3>
+<div class="relative flex items-center justify-center">
+<div class="liquid-gauge"></div>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<p class="text-4xl font-black text-slate-900">64%</p>
+<p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">AI MATCH</p>
+</div>
+</div>
+<div class="flex gap-8 mt-8">
+<div class="text-center">
+<p class="text-lg font-bold">12.4k</p>
+<p class="text-[10px] font-bold text-slate-400 uppercase">Samples</p>
+</div>
+<div class="w-px h-8 bg-slate-200"></div>
+<div class="text-center">
+<p class="text-lg font-bold text-primary">High</p>
+<p class="text-[10px] font-bold text-slate-400 uppercase">Confidence</p>
+</div>
+</div>
+</div>
+<!-- Recent Activity with Skeleton Simulation -->
+<div class="col-span-12 glass-card p-8" id="recent-activity-section">
+<div class="flex justify-between items-center mb-8">
+<h3 class="text-xl font-bold">Recent Activity</h3>
+<button class="text-primary text-xs font-bold hover:underline bg-primary/5 px-3 py-1.5 rounded-full">View all</button>
+</div>
+<div class="space-y-4 hidden" id="activity-loader">
+<div class="h-20 w-full glass-card shimmer !bg-white/20 !border-white/10 opacity-50"></div>
+<div class="h-20 w-full glass-card shimmer !bg-white/20 !border-white/10 opacity-30"></div>
+</div>
+<div class="space-y-4" id="activity-list">
+<div class="flex items-center justify-between p-4 rounded-2xl hover:bg-white/40 transition-all border border-transparent hover:border-white/60 group cursor-pointer">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 rounded-2xl bg-blue-50/50 text-blue-500 flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div>
+<p class="text-sm font-bold group-hover:text-primary transition-colors">Marketing_Draft_v2.docx</p>
+<p class="text-[10px] text-slate-400 font-medium uppercase tracking-wider mt-0.5">Today at 14:20 • Text analysis</p>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<span class="px-3.5 py-1.5 bg-red-50/60 backdrop-blur-sm text-red-600 rounded-full text-[10px] font-bold border border-red-100/50">AI 94%</span>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 rounded-2xl hover:bg-white/40 transition-all border border-transparent hover:border-white/60 group cursor-pointer">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 rounded-2xl bg-purple-50/50 text-purple-500 flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined">image</span>
+</div>
+<div>
+<p class="text-sm font-bold group-hover:text-primary transition-colors">Product_Hero_Shot.png</p>
+<p class="text-[10px] text-slate-400 font-medium uppercase tracking-wider mt-0.5">Today at 12:45 • Image analysis</p>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<span class="px-3.5 py-1.5 bg-green-50/60 backdrop-blur-sm text-green-600 rounded-full text-[10px] font-bold border border-green-100/50">Human 99%</span>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Placeholder views -->
+<div class="view-content view-hidden h-full flex items-center justify-center glass-card p-12" id="view-placeholder">
+<div class="text-center">
+<div class="w-20 h-20 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-6 shimmer">
+<span class="material-symbols-outlined text-4xl" id="placeholder-icon">construction</span>
+</div>
+<h3 class="text-2xl font-bold mb-2" id="placeholder-title">Under Construction</h3>
+<p class="text-slate-500">We're building this feature for the next-gen AI detection engine.</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+    const views = {
+        dashboard: { title: "Dashboard", subtitle: "Analyze your content with precision." },
+        text: { title: "Text Detection", subtitle: "Spot AI generated linguistic patterns." },
+        image: { title: "Image Detection", subtitle: "Analyze visual artifacts and metadata." },
+        history: { title: "History", subtitle: "Review your past detections." },
+        profile: { title: "Profile", subtitle: "Manage your personal information." },
+        settings: { title: "Settings", subtitle: "Configure your detection preferences." }
+    };
+
+    function switchView(element) {
+        const viewKey = element.getAttribute('data-view');
+        const dashboardView = document.getElementById('view-dashboard');
+        const placeholderView = document.getElementById('view-placeholder');
+        const titleEl = document.getElementById('view-title');
+        const subtitleEl = document.getElementById('view-subtitle');
+        const iconEl = document.getElementById('placeholder-icon');
+
+        // Move sidebar indicator
+        const indicator = document.getElementById('nav-indicator');
+        const navItems = document.querySelectorAll('.nav-item');
+        indicator.style.top = element.offsetTop + 'px';
+        indicator.style.height = element.offsetHeight + 'px';
+        indicator.style.width = element.offsetWidth + 'px';
+
+        navItems.forEach(item => {
+            item.classList.remove('active');
+            item.classList.add('text-slate-600');
+        });
+        element.classList.add('active');
+        element.classList.remove('text-slate-600');
+
+        // Update header
+        titleEl.textContent = views[viewKey].title;
+        subtitleEl.textContent = views[viewKey].subtitle;
+
+        // Toggle visibility
+        if (viewKey === 'dashboard') {
+            placeholderView.classList.add('view-hidden');
+            dashboardView.classList.remove('view-hidden');
+            dashboardView.style.display = 'grid';
+        } else {
+            dashboardView.classList.add('view-hidden');
+            dashboardView.style.display = 'none';
+            placeholderView.classList.remove('view-hidden');
+            placeholderView.style.display = 'flex';
+            
+            // Set dynamic icon for placeholder
+            const originalIcon = element.querySelector('.material-symbols-outlined').textContent;
+            iconEl.textContent = originalIcon;
+            document.getElementById('placeholder-title').textContent = views[viewKey].title;
+        }
+
+        // Trigger blob movement for "interactive" feel
+        const blob1 = document.getElementById('blob1');
+        const blob2 = document.getElementById('blob2');
+        blob1.style.transform = `translate(${Math.random()*100}px, ${Math.random()*100}px)`;
+        blob2.style.transform = `translate(-${Math.random()*100}px, -${Math.random()*100}px)`;
+
+        // Simulate skeleton loading on "activity" when switching back to dashboard
+        if (viewKey === 'dashboard') {
+            const list = document.getElementById('activity-list');
+            const loader = document.getElementById('activity-loader');
+            list.classList.add('hidden');
+            loader.classList.remove('hidden');
+            setTimeout(() => {
+                loader.classList.add('hidden');
+                list.classList.remove('hidden');
+            }, 800);
+        }
+    }
+
+    // Initialize
+    window.addEventListener('DOMContentLoaded', () => {
+        const activeItem = document.querySelector('.nav-item.active');
+        if (activeItem) {
+            const indicator = document.getElementById('nav-indicator');
+            indicator.style.top = activeItem.offsetTop + 'px';
+            indicator.style.height = activeItem.offsetHeight + 'px';
+            indicator.style.width = activeItem.offsetWidth + 'px';
+        }
+    });
+</script>
+</body></html>

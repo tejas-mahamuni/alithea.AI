@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>alithea.AI | Image Authenticity</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#1a6aff",
+                "background-light": "#f8fafc",
+                "background-dark": "#0f172a",
+              },
+              fontFamily: {
+                "display": ["Inter", "sans-serif"]
+              },
+              borderRadius: {
+                "DEFAULT": "1.5rem",
+                "lg": "2rem",
+                "xl": "2.5rem",
+                "full": "9999px"
+              },
+            },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        .liquid-glass {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+        
+        .dark .liquid-glass {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .liquid-button {
+            background: linear-gradient(135deg, #1a6aff 0%, #4b91ff 100%);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .liquid-button::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 60%);
+            transform: scale(0);
+            transition: transform 0.6s ease-out;
+            pointer-events: none;
+        }
+
+        .liquid-button:hover::before {
+            transform: scale(1);
+        }
+
+        .liquid-button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, transparent 50%, rgba(0,0,0,0.05) 100%);
+            pointer-events: none;
+        }
+
+        .sidebar-glass {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(40px);
+            border-right: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .dark .sidebar-glass {
+            background: rgba(15, 23, 42, 0.8);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display transition-colors duration-500">
+<div class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="w-80 sidebar-glass hidden lg:flex flex-col p-8 gap-10">
+<div class="flex items-center gap-4">
+<div class="h-12 w-12 liquid-button rounded-2xl flex items-center justify-center text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-2xl">verified_user</span>
+</div>
+<div>
+<h1 class="text-2xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-br from-slate-900 to-slate-500 dark:from-white dark:to-slate-400">alithea.AI</h1>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-bold uppercase tracking-widest">Trust Protocol</p>
+</div>
+</div>
+<nav class="flex flex-col gap-3">
+<a class="flex items-center gap-4 px-5 py-3.5 rounded-full text-slate-600 dark:text-slate-400 hover:bg-white/50 dark:hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined transition-transform group-hover:scale-110">dashboard</span>
+<span class="font-semibold">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-5 py-3.5 rounded-full liquid-button text-white shadow-xl shadow-primary/20 transition-all" href="#">
+<span class="material-symbols-outlined">center_focus_strong</span>
+<span class="font-semibold">Detection</span>
+</a>
+<a class="flex items-center gap-4 px-5 py-3.5 rounded-full text-slate-600 dark:text-slate-400 hover:bg-white/50 dark:hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined transition-transform group-hover:scale-110">history</span>
+<span class="font-semibold">History</span>
+</a>
+<a class="flex items-center gap-4 px-5 py-3.5 rounded-full text-slate-600 dark:text-slate-400 hover:bg-white/50 dark:hover:bg-white/5 transition-all group" href="#">
+<span class="material-symbols-outlined transition-transform group-hover:scale-110">memory</span>
+<span class="font-semibold">Models</span>
+</a>
+</nav>
+<div class="mt-auto pt-8 border-t border-slate-200/50 dark:border-slate-800/50">
+<a class="flex items-center gap-4 px-5 py-3.5 rounded-full text-slate-600 dark:text-slate-400 hover:bg-white/50 dark:hover:bg-white/5 transition-all mb-6" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-semibold">Settings</span>
+</a>
+<div class="p-5 rounded-3xl bg-white/30 dark:bg-black/20 border border-white/50 dark:border-white/5">
+<p class="text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-3">Api Usage</p>
+<div class="w-full bg-slate-200/50 dark:bg-slate-700/50 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-2/3 rounded-full"></div>
+</div>
+<p class="text-[11px] mt-3 font-medium text-slate-500">840 / 1200 checks remaining</p>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-6 md:p-10 lg:p-14 overflow-y-auto">
+<header class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
+<div>
+<h2 class="text-4xl md:text-5xl font-black tracking-tight mb-3">Detection <span class="text-primary">Studio</span></h2>
+<p class="text-slate-500 dark:text-slate-400 text-lg font-medium">Identify synthetic artifacts with forensic precision.</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="h-12 w-12 rounded-full liquid-glass flex items-center justify-center hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-12 w-12 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center overflow-hidden border-2 border-white dark:border-slate-800 shadow-lg">
+<img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOUAW36feWOOCrcVyqNt97QhvOSH4CmPc3UN9FruCPZT2lrBIEwlIpKH_c5cZvS2pdU0t-b1_5e2s_3BDS2EJhVVbOuteemnffnt9xDehTZN2bTGZ0Gc-pL-IpCLyRKsIA6Wnn7A8wdzsyKZWxex2XoZP8w4x8bgQck6oMhDRRJkedsInPSmgL4ESvTsMlS9ZpcSdBfT9Qi6rOnCAmc0VnXtcQQNOMlYlEKzoixxP6AYBau6pjQsHWM-ja6tgxdozHdrhAXlhxVz8"/>
+</div>
+</div>
+</header>
+<section class="grid grid-cols-1 xl:grid-cols-12 gap-10">
+<!-- Upload Area -->
+<div class="xl:col-span-7 flex flex-col gap-8">
+<div class="relative group">
+<div class="absolute -inset-2 bg-gradient-to-r from-primary to-cyan-400 rounded-[2.5rem] blur-xl opacity-10 group-hover:opacity-25 transition duration-1000"></div>
+<div class="relative liquid-glass rounded-[2rem] border-2 border-dashed border-slate-300 dark:border-slate-700 p-16 flex flex-col items-center justify-center text-center transition-all hover:border-primary cursor-pointer group/inner">
+<div class="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center text-primary mb-8 group-hover/inner:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-5xl">cloud_upload</span>
+</div>
+<h3 class="text-3xl font-black mb-3">Drop Image</h3>
+<p class="text-slate-500 dark:text-slate-400 mb-10 max-w-sm font-medium">Support for high-fidelity PNG, JPG, and WEBP. Max size 25MB.</p>
+<button class="px-10 py-4 bg-white dark:bg-slate-800 text-slate-900 dark:text-white rounded-full font-bold shadow-xl border border-slate-100 dark:border-slate-700 hover:translate-y-[-2px] transition-all active:scale-95">
+                            Select File
+                        </button>
+</div>
+</div>
+<div class="flex flex-col gap-6">
+<button class="w-full h-20 liquid-button text-white rounded-[1.5rem] font-black text-xl flex items-center justify-center gap-4 shadow-2xl shadow-primary/40 hover:-translate-y-1">
+<span class="material-symbols-outlined text-3xl">play_circle</span>
+                        Run Deep Analysis
+                    </button>
+<div class="flex flex-wrap items-center justify-center gap-8 text-slate-400 dark:text-slate-500 text-xs font-bold uppercase tracking-widest">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-lg">bolt</span> Real-time</span>
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-lg">security</span> AES-256</span>
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-lg">history</span> Auto-Log</span>
+</div>
+</div>
+</div>
+<!-- Results Sidebar -->
+<div class="xl:col-span-5 flex flex-col gap-8">
+<div class="liquid-glass rounded-[2rem] overflow-hidden flex flex-col h-full">
+<div class="p-8 border-b border-white/50 dark:border-white/5 flex items-center justify-between">
+<h3 class="text-2xl font-black">Analysis</h3>
+<div class="flex items-center gap-3 bg-white/50 dark:bg-black/20 px-4 py-2 rounded-full border border-white/50 dark:border-white/5">
+<span class="text-[10px] font-black uppercase tracking-widest text-slate-500">Heatmap</span>
+<button class="w-10 h-5 bg-primary rounded-full relative">
+<div class="absolute right-1 top-1 w-3 h-3 bg-white rounded-full shadow-sm"></div>
+</button>
+</div>
+</div>
+<div class="p-8 flex flex-col gap-10 flex-1">
+<!-- Image Preview Container -->
+<div class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-900 border border-white/50 dark:border-white/5 shadow-inner">
+<img alt="Analyzed image" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3HCe5dLkQswpXUP2vdFxhaidf1T3g8iOO0C8Aij96XQqXC1kATxsjTzCPpQiHr4ZYbxt5nko3JzwnhfhOhRwpY8o5NhPx4hNoeJSRPNFTpADIbrV0fKqZyS43OGMXrUZ0hC9ZZDnfcECsNbzJbtCwIUHeEHbUydnlGWBzywWoXRbqp7NwHWLDe0KVcZDmI_yfWKUGdsRwH-NxPizDB-26VkZI97AOmcqurLmRqkpjpeB1iLZ1DD3TFlDpYK4z3ihgaFBdbv2kpmU"/>
+<div class="absolute inset-0 bg-gradient-to-tr from-red-500/30 via-transparent to-blue-500/20 mix-blend-overlay"></div>
+<div class="absolute bottom-5 right-5 px-4 py-2 bg-black/40 backdrop-blur-xl rounded-xl text-white text-[10px] font-black uppercase tracking-widest border border-white/10">
+                                Grad-CAM Forensic View
+                            </div>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<!-- Verdict Card -->
+<div class="p-6 rounded-[1.5rem] bg-red-500/5 dark:bg-red-500/10 border border-red-500/20 flex flex-col gap-1">
+<span class="text-[10px] font-black text-red-500 dark:text-red-400 uppercase tracking-widest">Verdict</span>
+<span class="text-2xl font-black text-red-600 dark:text-red-400">Synthetic</span>
+</div>
+<!-- Confidence Card -->
+<div class="p-6 rounded-[1.5rem] bg-white/40 dark:bg-white/5 border border-white/50 dark:border-white/5 flex flex-col gap-1">
+<span class="text-[10px] font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest">Confidence</span>
+<span class="text-2xl font-black">98.4%</span>
+</div>
+</div>
+<div class="p-6 rounded-[1.5rem] bg-primary/5 dark:bg-primary/10 border border-primary/20 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl liquid-button flex items-center justify-center text-white shadow-lg">
+<span class="material-symbols-outlined text-2xl">auto_awesome</span>
+</div>
+<div>
+<p class="text-[10px] font-black text-primary uppercase tracking-widest">Generator Source</p>
+<p class="text-xl font-black">MidJourney v6</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-3xl">verified</span>
+</div>
+<div class="space-y-6">
+<h4 class="text-[10px] font-black uppercase tracking-widest text-slate-500">Signal Decomposition</h4>
+<div class="space-y-5">
+<div class="space-y-2">
+<div class="flex items-center justify-between text-sm font-bold">
+<span>Texture Consistency</span>
+<span class="text-red-500">Critical Anomaly</span>
+</div>
+<div class="w-full h-2 bg-slate-200/50 dark:bg-slate-700/50 rounded-full overflow-hidden">
+<div class="bg-red-500 h-full w-[92%] rounded-full shadow-[0_0_10px_rgba(239,68,68,0.5)]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between text-sm font-bold text-slate-500">
+<span>Metadata Integrity</span>
+<span>Stripped</span>
+</div>
+<div class="w-full h-2 bg-slate-200/50 dark:bg-slate-700/50 rounded-full overflow-hidden">
+<div class="bg-primary/30 h-full w-[0%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-8 bg-white/20 dark:bg-black/10 flex gap-4 border-t border-white/50 dark:border-white/5">
+<button class="flex-1 px-6 py-4 bg-white dark:bg-slate-800 border border-slate-200/50 dark:border-white/5 rounded-2xl font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-slate-50 transition-all hover:scale-[1.02]">
+<span class="material-symbols-outlined text-xl">download</span>
+                            Report
+                        </button>
+<button class="flex-1 px-6 py-4 bg-white dark:bg-slate-800 border border-slate-200/50 dark:border-white/5 rounded-2xl font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-slate-50 transition-all hover:scale-[1.02]">
+<span class="material-symbols-outlined text-xl">share</span>
+                            Share
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body></html>

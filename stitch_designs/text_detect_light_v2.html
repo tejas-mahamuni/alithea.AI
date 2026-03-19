@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>alithea.AI - Text Detection Analysis</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1a6aff",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#0f1623",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "9999px",
+                        "lg": "9999px",
+                        "xl": "9999px",
+                        "2xl": "2.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: radial-gradient(circle at 0% 0%, rgba(26, 106, 255, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 100% 100%, rgba(26, 106, 255, 0.05) 0%, transparent 50%),
+                        #f5f6f8;
+        }
+        .dark body {
+            background: radial-gradient(circle at 0% 0%, rgba(26, 106, 255, 0.1) 0%, transparent 40%),
+                        #0f1623;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+        .dark .glass-panel {
+            background: rgba(15, 22, 35, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .liquid-sidebar {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-right: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .dark .liquid-sidebar {
+            background: rgba(15, 22, 35, 0.8);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .liquid-header {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .dark .liquid-header {
+            background: rgba(15, 22, 35, 0.7);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .liquid-button {
+            background: linear-gradient(135deg, #1a6aff 0%, #004ecc 100%);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 
+                        0 10px 20px -5px rgba(26, 106, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .liquid-button::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 50%, rgba(0,0,0,0.05) 100%);
+            pointer-events: none;
+        }
+        
+        .nav-item-active {
+            position: relative;
+            background: transparent !important;
+            color: #1a6aff !important;
+        }
+        .sidebar-active {
+            background: #1a6aff !important;
+            color: white !important;
+            box-shadow: 0 8px 16px -4px rgba(26, 106, 255, 0.4);
+        }
+
+        .liquid-highlight {
+            position: absolute;
+            background: rgba(26, 106, 255, 0.1);
+            border-radius: 9999px;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0;
+        }
+        .nav-group:hover .liquid-highlight {
+            opacity: 1;
+        }
+
+        .glass-shine-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        .glass-shine-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                120deg,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent
+            );
+            transition: all 0.6s;
+        }
+        .glass-shine-btn:hover::before {
+            left: 150%;
+        }
+
+        .ai-highlight { 
+            background-color: rgba(239, 68, 68, 0.05); 
+            border-bottom: 2px solid rgba(239, 68, 68, 0.3); 
+            padding: 2px 0; 
+            transition: all 0.3s ease;
+        }
+        .ai-highlight:hover {
+            background-color: rgba(239, 68, 68, 0.15);
+            border-bottom-color: rgba(239, 68, 68, 0.6);
+            text-shadow: 0 0 10px rgba(239, 68, 68, 0.2);
+        }
+        .human-highlight { 
+            background-color: rgba(34, 197, 94, 0.05); 
+            border-bottom: 2px solid rgba(34, 197, 94, 0.3); 
+            padding: 2px 0; 
+            transition: all 0.3s ease;
+        }
+        .human-highlight:hover {
+            background-color: rgba(34, 197, 94, 0.15);
+            border-bottom-color: rgba(34, 197, 94, 0.6);
+            text-shadow: 0 0 10px rgba(34, 197, 94, 0.2);
+        }
+        
+        .tab-indicator {
+            position: absolute;
+            bottom: 0;
+            height: 2px;
+            background: #1a6aff;
+            transition: all 0.3s cubic-bezier(0.65, 0, 0.35, 1);
+            box-shadow: 0 0 10px #1a6aff;
+        }
+
+        /* Loading Skeleton Animation */
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .skeleton {
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+        }
+        .skeleton::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shimmer 1.5s infinite;
+        }
+
+        /* Circular Gauge Progress */
+        .gauge-svg {
+            transform: rotate(-90deg);
+        }
+        .gauge-track {
+            stroke: rgba(255,255,255,0.1);
+        }
+        .gauge-bar {
+            stroke: #1a6aff;
+            stroke-dasharray: 251.2; /* 2 * PI * 40 */
+            stroke-dashoffset: 251.2;
+            transition: stroke-dashoffset 1.5s cubic-bezier(0.65, 0, 0.35, 1);
+            filter: drop-shadow(0 0 8px rgba(26, 106, 255, 0.6));
+        }
+
+        #analysis-results.loading {
+            opacity: 0.5;
+            pointer-events: none;
+            filter: blur(4px);
+            transition: all 0.5s ease;
+        }
+
+        .liquid-tab {
+            position: relative;
+            overflow: hidden;
+        }
+        .liquid-tab::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(26, 106, 255, 0.1) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .liquid-tab:hover::after {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="w-64 liquid-sidebar hidden md:flex flex-col z-20">
+<div class="p-6">
+<div class="flex flex-col">
+<h1 class="text-primary text-xl font-bold leading-tight">alithea.AI</h1>
+<p class="text-slate-500 text-xs font-medium uppercase tracking-wider">AI Integrity Suite</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-2 mt-4 nav-group relative" id="sidebar-nav">
+<div class="liquid-highlight" id="sidebar-highlight"></div>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-primary rounded-full transition-all relative z-10 group" href="#" onmouseenter="moveHighlight(this, 'sidebar-highlight')">
+<span class="material-symbols-outlined transition-transform group-hover:scale-110">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 sidebar-active text-white rounded-full shadow-lg shadow-primary/20 relative z-10 glass-shine-btn" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-medium">Text Detection</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-primary rounded-full transition-all relative z-10 group" href="#" onmouseenter="moveHighlight(this, 'sidebar-highlight')">
+<span class="material-symbols-outlined transition-transform group-hover:scale-110">image_search</span>
+<span class="font-medium">Image Analysis</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-primary rounded-full transition-all relative z-10 group" href="#" onmouseenter="moveHighlight(this, 'sidebar-highlight')">
+<span class="material-symbols-outlined transition-transform group-hover:scale-110">history</span>
+<span class="font-medium">History</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-primary rounded-full transition-all relative z-10 group" href="#" onmouseenter="moveHighlight(this, 'sidebar-highlight')">
+<span class="material-symbols-outlined transition-transform group-hover:scale-110">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-white/20 dark:border-slate-800">
+<div class="bg-primary/10 rounded-2xl p-4 glass-panel border-none shadow-none">
+<p class="text-xs text-slate-500 mb-2">Usage Credits</p>
+<div class="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-2/3"></div>
+</div>
+<p class="text-xs font-bold text-slate-700 dark:text-slate-300 mt-2">650 / 1000 scans</p>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col">
+<!-- Topbar -->
+<header class="h-16 liquid-header px-8 flex items-center justify-between sticky top-0 z-30">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">text_fields</span>
+<h2 class="text-lg font-bold tracking-tight">Text Detection Analysis</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="pl-10 pr-4 py-2 bg-white/50 dark:bg-slate-800/50 border border-white/30 dark:border-white/10 rounded-full text-sm focus:ring-2 focus:ring-primary w-64 backdrop-blur-sm transition-all focus:w-80" placeholder="Search analyses..." type="text"/>
+</div>
+<button class="p-2 text-slate-500 hover:bg-white/50 dark:hover:bg-slate-800/50 rounded-full relative transition-colors group">
+<span class="material-symbols-outlined transition-transform group-hover:rotate-12">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-white/50 ring-2 ring-primary/20 hover:ring-primary/40 transition-all cursor-pointer">
+<img alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkdhLuu5LZUw6wP8W4g30pp8cE6v45_sWkzP9LGphEY_Izk3S1pNlBi5NWKGC8lb7vcYgTCC9bhWWdbXYVXec0b_HP9xxyIdI6qCdtedDGnd3THbREVlFNdtTDVvWVaAYxvbfhAR_w-4j0cD9mKHIjBZvcxIV9D_kNfHpFQN5FsMxOyj0XaqUSjWDI--hoeJkef0FXBxNWocft0uTMBhtidXsqpFQd_hPA5cRYChZy8GIZPgZ8weINj-wTAVPGzzpRDMvkYQszBx0"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-8 max-w-7xl mx-auto w-full space-y-8">
+<!-- Input Section -->
+<section class="space-y-4">
+<div class="flex items-center gap-6 border-b border-slate-200/50 dark:border-slate-800 relative" id="tab-nav">
+<button class="pb-4 border-b-2 border-primary text-primary font-bold text-sm flex items-center gap-2 transition-all active-tab liquid-tab" onclick="handleTabClick(this)">
+<span class="material-symbols-outlined text-lg">content_paste</span>
+                            Paste Text
+                        </button>
+<button class="pb-4 border-b-2 border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-medium text-sm flex items-center gap-2 transition-all liquid-tab" onclick="handleTabClick(this)">
+<span class="material-symbols-outlined text-lg">upload_file</span>
+                            File Upload
+                        </button>
+<button class="pb-4 border-b-2 border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-medium text-sm flex items-center gap-2 transition-all liquid-tab" onclick="handleTabClick(this)">
+<span class="material-symbols-outlined text-lg">link</span>
+                            URL Scrape
+                        </button>
+</div>
+<div class="relative">
+<textarea class="w-full min-h-[280px] glass-panel rounded-2xl p-8 text-slate-800 dark:text-slate-200 focus:ring-4 focus:ring-primary/10 border-white/50 dark:border-slate-700/50 shadow-2xl shadow-slate-200/20 dark:shadow-none placeholder:text-slate-400 resize-none text-lg leading-relaxed outline-none transition-all" id="text-input" placeholder="Paste the content you want to analyze here... (Minimum 50 words recommended for high accuracy)"></textarea>
+<div class="absolute bottom-6 right-6 text-xs text-slate-400 font-medium" id="char-count">
+                            0 words | 0 characters
+                        </div>
+</div>
+<div class="flex justify-between items-center pt-2">
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm border border-white/50 dark:border-slate-700 rounded-full text-[10px] font-bold text-slate-500 uppercase">GPT-4o Optimized</span>
+<span class="px-3 py-1 bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm border border-white/50 dark:border-slate-700 rounded-full text-[10px] font-bold text-slate-500 uppercase">Multi-Language Support</span>
+</div>
+<button class="liquid-button glass-shine-btn hover:scale-[1.05] active:scale-[0.95] text-white font-bold py-3 px-10 rounded-full transition-all flex items-center gap-2" id="analyze-btn">
+<span class="material-symbols-outlined" id="analyze-icon">analytics</span>
+<span id="analyze-text">Analyze Content</span>
+</button>
+</div>
+</section>
+<!-- Skeleton Loader (Hidden by default) -->
+<div class="hidden grid grid-cols-1 lg:grid-cols-3 gap-8" id="skeleton-loader">
+<div class="space-y-6">
+<div class="glass-panel p-6 rounded-2xl h-32 skeleton"></div>
+<div class="grid grid-cols-2 gap-4">
+<div class="glass-panel p-5 rounded-2xl h-24 skeleton"></div>
+<div class="glass-panel p-5 rounded-2xl h-24 skeleton"></div>
+</div>
+<div class="glass-panel p-6 rounded-2xl h-48 skeleton"></div>
+</div>
+<div class="lg:col-span-2">
+<div class="glass-panel rounded-2xl h-[450px] skeleton"></div>
+</div>
+</div>
+<!-- Analysis Results -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-8" id="analysis-results">
+<!-- Left Column -->
+<div class="space-y-6">
+<!-- Verdict Card -->
+<div class="glass-panel p-6 rounded-2xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4">
+<span class="bg-red-100/80 text-red-600 dark:bg-red-900/40 dark:text-red-400 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-tighter backdrop-blur-sm transition-transform group-hover:scale-110">Likely AI</span>
+</div>
+<h3 class="text-slate-500 text-sm font-medium mb-1">Analysis Verdict</h3>
+<div class="text-3xl font-black text-slate-900 dark:text-white">AI-Generated</div>
+<p class="text-slate-500 text-xs mt-2 leading-relaxed">Highly consistent with large language model patterns.</p>
+</div>
+<!-- Confidence & Perplexity -->
+<div class="grid grid-cols-2 gap-4">
+<div class="glass-panel p-5 rounded-2xl group flex flex-col items-center justify-center relative overflow-hidden">
+<div class="relative w-20 h-20 mb-2">
+<svg class="gauge-svg w-20 h-20" viewbox="0 0 100 100">
+<circle class="gauge-track" cx="50" cy="50" fill="transparent" r="40" stroke-width="8"></circle>
+<circle class="gauge-bar" cx="50" cy="50" fill="transparent" id="confidence-gauge" r="40" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="text-sm font-bold text-primary">98%</span>
+</div>
+</div>
+<h3 class="text-slate-500 text-[9px] font-bold uppercase tracking-widest">Confidence</h3>
+</div>
+<div class="glass-panel p-5 rounded-2xl group">
+<h3 class="text-slate-500 text-[10px] font-bold uppercase tracking-widest mb-3">Perplexity</h3>
+<div class="text-2xl font-bold text-slate-800 dark:text-slate-200 transition-colors group-hover:text-primary">12.4</div>
+<p class="text-[10px] text-slate-400 mt-2">Low variety = AI</p>
+</div>
+</div>
+<!-- Burstiness Chart -->
+<div class="glass-panel p-6 rounded-2xl group">
+<h3 class="text-slate-500 text-sm font-medium mb-4">Sentence Burstiness</h3>
+<div class="flex items-end gap-2 h-20">
+<div class="w-full bg-slate-200/50 dark:bg-slate-800/50 h-[20%] rounded-full transition-all group-hover:h-[25%] duration-300"></div>
+<div class="w-full bg-primary/30 h-[15%] rounded-full transition-all group-hover:h-[20%] duration-300 delay-[50ms]"></div>
+<div class="w-full bg-primary/30 h-[25%] rounded-full transition-all group-hover:h-[30%] duration-300 delay-[100ms]"></div>
+<div class="w-full bg-primary/50 h-[10%] rounded-full transition-all group-hover:h-[15%] duration-300 delay-[150ms]"></div>
+<div class="w-full bg-primary/50 h-[12%] rounded-full transition-all group-hover:h-[18%] duration-300 delay-[200ms]"></div>
+<div class="w-full bg-primary/30 h-[18%] rounded-full transition-all group-hover:h-[22%] duration-300 delay-[250ms]"></div>
+<div class="w-full bg-primary/70 h-[15%] rounded-full transition-all group-hover:h-[20%] duration-300 delay-[300ms]"></div>
+<div class="w-full bg-primary/30 h-[22%] rounded-full transition-all group-hover:h-[28%] duration-300 delay-[350ms]"></div>
+<div class="w-full bg-primary/30 h-[10%] rounded-full transition-all group-hover:h-[15%] duration-300 delay-[400ms]"></div>
+<div class="w-full bg-primary/50 h-[15%] rounded-full transition-all group-hover:h-[20%] duration-300 delay-[450ms]"></div>
+</div>
+<p class="text-xs text-slate-400 mt-4 italic text-center">Low sentence structure variance detected.</p>
+</div>
+</div>
+<!-- Right Column -->
+<div class="lg:col-span-2">
+<div class="glass-panel rounded-2xl flex flex-col h-full overflow-hidden">
+<div class="px-6 py-4 border-b border-white/20 dark:border-white/5 flex justify-between items-center bg-white/20 dark:bg-white/5">
+<h3 class="font-bold text-slate-800 dark:text-slate-200">Deep Scan Breakdown</h3>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5 group cursor-default">
+<div class="w-2.5 h-2.5 rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.5)] group-hover:scale-125 transition-transform"></div>
+<span class="text-[10px] font-bold uppercase text-slate-500">Likely AI</span>
+</div>
+<div class="flex items-center gap-1.5 group cursor-default">
+<div class="w-2.5 h-2.5 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.5)] group-hover:scale-125 transition-transform"></div>
+<span class="text-[10px] font-bold uppercase text-slate-500">Likely Human</span>
+</div>
+</div>
+</div>
+<div class="p-8 text-slate-700 dark:text-slate-300 text-lg leading-loose space-y-4" id="analysis-text-display">
+<p>
+<span class="ai-highlight cursor-help">In the modern era of technological advancement, the integration of artificial intelligence into daily operations has become increasingly prevalent across various sectors.</span>
+<span class="human-highlight cursor-help">I really think that we're seeing something weird here though.</span>
+<span class="ai-highlight cursor-help">These language models are capable of generating coherent and contextually relevant text, making them powerful tools for content creation and data analysis.</span>
+<span class="ai-highlight cursor-help">One of the primary benefits of utilizing AI for text generation is the ability to produce large volumes of information rapidly and efficiently.</span>
+<span class="ai-highlight cursor-help">This efficiency allows businesses to streamline their workflows and focus on more strategic initiatives.</span>
+</p>
+<p>
+<span class="ai-highlight cursor-help">Furthermore, the quality of AI-generated content continues to improve as machine learning algorithms become more sophisticated and data-driven.</span>
+<span class="human-highlight cursor-help">But honestly, who knows if this will actually last longer than a few years? It feels like a bubble.</span>
+<span class="ai-highlight cursor-help">The ethical implications of AI remain a subject of intense debate among researchers and policymakers worldwide.</span>
+</p>
+</div>
+<div class="mt-auto p-6 bg-white/30 dark:bg-black/20 rounded-b-2xl flex justify-between items-center border-t border-white/20 dark:border-white/5">
+<span class="text-sm text-slate-500 italic">Analysis complete. 82% of text flagged as AI.</span>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-white/50 dark:hover:bg-slate-700/50 rounded-full text-slate-500 transition-all hover:scale-110 active:scale-95">
+<span class="material-symbols-outlined">download</span>
+</button>
+<button class="p-2 hover:bg-white/50 dark:hover:bg-slate-700/50 rounded-full text-slate-500 transition-all hover:scale-110 active:scale-95">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Information Section -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-8 py-8">
+<div class="space-y-4 px-2">
+<h4 class="font-bold text-slate-900 dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">info</span>
+                            How it works
+                        </h4>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Our detector uses a multi-layered approach to identify AI-generated content. We analyze structural patterns, semantic consistency, and token predictability. Unlike simple keyword matching, Alithea looks at the underlying "fingerprint" of large language models to provide a definitive verdict.
+                        </p>
+</div>
+<div class="glass-panel bg-primary/5 rounded-2xl p-6 border-primary/20 group hover:border-primary/40 transition-all duration-500">
+<h4 class="font-bold text-primary mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">auto_awesome</span>
+    Pro Tip
+</h4>
+<p class="text-sm text-slate-600 dark:text-slate-400">
+                            Avoid scanning very short snippets (under 50 words). Accuracy significantly increases as the context window grows. For academic integrity checks, we recommend scanning individual chapters separately.
+                        </p>
+</div>
+</section>
+</div>
+</main>
+</div>
+<script>
+    // Sidebar highlight movement
+    function moveHighlight(element, highlightId) {
+        const highlight = document.getElementById(highlightId);
+        const rect = element.getBoundingClientRect();
+        const parentRect = element.parentElement.getBoundingClientRect();
+        
+        highlight.style.opacity = '1';
+        highlight.style.width = `${rect.width}px`;
+        highlight.style.height = `${rect.height}px`;
+        highlight.style.left = `${rect.left - parentRect.left}px`;
+        highlight.style.top = `${rect.top - parentRect.top}px`;
+    }
+
+    // Reset highlight on mouse leave
+    document.getElementById('sidebar-nav').addEventListener('mouseleave', () => {
+        const highlight = document.getElementById('sidebar-highlight');
+        highlight.style.opacity = '0';
+    });
+
+    // Liquid tab effect
+    function handleTabClick(element) {
+        const buttons = element.parentElement.querySelectorAll('button');
+        buttons.forEach(btn => {
+            btn.classList.remove('text-primary', 'font-bold', 'border-primary');
+            btn.classList.add('text-slate-500', 'font-medium', 'border-transparent');
+        });
+        
+        element.classList.remove('text-slate-500', 'font-medium', 'border-transparent');
+        element.classList.add('text-primary', 'font-bold', 'border-primary');
+    }
+
+    // Mouse movement for liquid glass effect on tabs
+    document.querySelectorAll('.liquid-tab').forEach(tab => {
+        tab.addEventListener('mousemove', e => {
+            const rect = tab.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            tab.style.setProperty('--x', `${x}%`);
+            tab.style.setProperty('--y', `${y}%`);
+        });
+    });
+
+    // Character and word count
+    const textarea = document.getElementById('text-input');
+    textarea.addEventListener('input', () => {
+        const text = textarea.value.trim();
+        const words = text ? text.split(/\s+/).length : 0;
+        const chars = text.length;
+        document.getElementById('char-count').textContent = `${words} words | ${chars} characters`;
+    });
+
+    // Analyze click handler with skeleton loader
+    const analyzeBtn = document.getElementById('analyze-btn');
+    const resultsSection = document.getElementById('analysis-results');
+    const skeletonLoader = document.getElementById('skeleton-loader');
+    const analyzeIcon = document.getElementById('analyze-icon');
+    const analyzeText = document.getElementById('analyze-text');
+    const gauge = document.getElementById('confidence-gauge');
+
+    analyzeBtn.addEventListener('click', () => {
+        // Show loading state
+        resultsSection.classList.add('hidden');
+        skeletonLoader.classList.remove('hidden');
+        analyzeBtn.disabled = true;
+        analyzeIcon.textContent = 'autorenew';
+        analyzeIcon.classList.add('animate-spin');
+        analyzeText.textContent = 'Scanning...';
+        
+        // Reset gauge
+        gauge.style.strokeDashoffset = '251.2';
+
+        setTimeout(() => {
+            // Restore actual results
+            skeletonLoader.classList.add('hidden');
+            resultsSection.classList.remove('hidden');
+            analyzeBtn.disabled = false;
+            analyzeIcon.textContent = 'analytics';
+            analyzeIcon.classList.remove('animate-spin');
+            analyzeText.textContent = 'Analyze Content';
+            
+            // Animate gauge to 98.2%
+            const percentage = 98.2;
+            const offset = 251.2 - (251.2 * (percentage / 100));
+            gauge.style.strokeDashoffset = offset;
+
+            // Trigger sentence highlighting entrance
+            const highlights = document.querySelectorAll('.ai-highlight, .human-highlight');
+            highlights.forEach((h, index) => {
+                h.style.opacity = '0';
+                h.style.transform = 'translateY(5px)';
+                setTimeout(() => {
+                    h.style.opacity = '1';
+                    h.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        }, 2000);
+    });
+
+    // Initialize gauge on load
+    window.onload = () => {
+        const percentage = 98.2;
+        const offset = 251.2 - (251.2 * (percentage / 100));
+        gauge.style.strokeDashoffset = offset;
+    };
+</script>
+</body></html>

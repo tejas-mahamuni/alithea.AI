@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>alithea.AI — Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1a6aff",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#0f1623",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .liquid-glass {
+            background: rgba(26, 31, 46, 0.45);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between border-b border-primary/10 px-6 lg:px-20 py-4 bg-background-dark/80 backdrop-blur-md sticky top-0 z-50">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-2xl">auto_awesome</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight">alithea.AI</h2>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-slate-400 hover:text-primary transition-colors text-sm font-medium" href="#">Dashboard</a>
+<a class="text-slate-400 hover:text-primary transition-colors text-sm font-medium" href="#">Analytics</a>
+<a class="text-white border-b-2 border-primary pb-1 text-sm font-medium" href="#">Settings</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-xl bg-primary/10 text-primary hover:bg-primary/20 transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-10 w-10 rounded-full border-2 border-primary/30 p-0.5 overflow-hidden">
+<img class="h-full w-full rounded-full object-cover" data-alt="User profile avatar close up" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoV_ki5cdwb4Lhcs_TshXalp1P7tFlsTfeRo_BZoVjOFzH9EQqg8QpHQc5Q_7xwJr_B8d0IT-4O5UUw93TfOUDJCNSVjV2BrvGSxFnNJClFbhJXFpFEmWGU4xiX4F_8kAJBwJ_yd1aTWAQ2CGpylXsq_sYsB0r9ikWwc0gHzrrOYVNu1Hac-jHqUjpRlFeMg2fQAekG6FQ--JOJo1jm5KOf5OyGppawlN3aofWIpVv6DrQxAPQOXqY_juLfQ7r3u9JMiVVUE8rt1Y"/>
+</div>
+</div>
+</header>
+<main class="flex-1 px-6 lg:px-20 py-10 max-w-6xl mx-auto w-full">
+<div class="mb-10">
+<h1 class="text-4xl font-black tracking-tight mb-2">Settings</h1>
+<p class="text-slate-400 text-lg">Manage your AI detection preferences and account workspace.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 space-y-6">
+<section class="liquid-glass rounded-xl p-6">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">analytics</span>
+<h3 class="text-xl font-bold">Detection Preferences</h3>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 rounded-lg bg-slate-800/40 border border-white/5">
+<div class="flex gap-4">
+<div class="size-10 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">format_paint</span>
+</div>
+<div>
+<p class="font-semibold">Sentence Highlighting</p>
+<p class="text-sm text-slate-400">Mark segments with high AI probability</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-4 rounded-lg bg-slate-800/40 border border-white/5">
+<div class="flex gap-4">
+<div class="size-10 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">data_thresholding</span>
+</div>
+<div>
+<p class="font-semibold">Perplexity Scoring</p>
+<p class="text-sm text-slate-400">Detailed linguistic complexity analysis</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+<section class="liquid-glass rounded-xl p-6">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">key</span>
+<h3 class="text-xl font-bold">API Access</h3>
+</div>
+<div class="bg-slate-900/60 rounded-lg p-5 border border-white/5">
+<p class="text-sm font-medium text-slate-400 mb-3 uppercase tracking-wider">Secret API Key</p>
+<div class="flex gap-3">
+<div class="flex-1 bg-black/40 rounded-lg px-4 py-3 font-mono text-sm border border-white/5 flex items-center justify-between">
+<span>sk_live_••••••••••••••••••••4f2a</span>
+<button class="text-primary hover:text-primary/80 transition-colors">
+<span class="material-symbols-outlined text-base">visibility</span>
+</button>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white px-4 py-3 rounded-lg font-bold flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-base">content_copy</span>
+                                        Copy
+                                    </button>
+</div>
+</div>
+</section>
+<section class="liquid-glass rounded-xl p-6">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">shield</span>
+<h3 class="text-xl font-bold">Privacy &amp; Data</h3>
+</div>
+<div class="flex items-center justify-between p-4 rounded-lg bg-slate-800/40 border border-white/5">
+<div class="flex gap-4">
+<div class="size-10 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">incognito</span>
+</div>
+<div>
+<p class="font-semibold">Anonymous Mode</p>
+<p class="text-sm text-slate-400">Do not store submitted text for model training</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</section>
+</div>
+<div class="space-y-6">
+<section class="liquid-glass rounded-xl p-6">
+<div class="flex flex-col items-center text-center">
+<div class="relative group cursor-pointer mb-4">
+<img class="size-24 rounded-full border-4 border-primary/20 object-cover" data-alt="Close up professional portrait of a user" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpZujqzzPZJyEJspaGRuci7zq54Kgnq_Q699-T0h8x2SzJXlIO5FPvsuwhsJ-SFy7430TfDt1DTIaba2R3s7BrmPljQpLzoNcuD52zt6WnjMSZoeSQmiPTQ-2xCEtLRcrXfEX8TE0D0ROREnji7slwnRkMjvawlG5CNabCLPxDT5FgFLRzBGMebvov4qzHIhrkff0Rwj7N-lWmjfbU8JVQwBR6YlJHYeAKJyjZofQwmgzPmyjGv7zhG-eIP9x9OSc9fa7J9TBBNbo"/>
+<div class="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white">photo_camera</span>
+</div>
+</div>
+<h3 class="text-xl font-bold">Alex Thompson</h3>
+<p class="text-slate-400 text-sm mb-6">alex.t@corporate.ai</p>
+<div class="w-full space-y-3">
+<div class="text-left">
+<label class="text-xs uppercase font-bold text-slate-500 ml-1">Account Tier</label>
+<div class="mt-1 bg-primary/10 border border-primary/30 rounded-lg px-4 py-2 flex items-center justify-between">
+<span class="text-primary font-bold">Enterprise Pro</span>
+<span class="material-symbols-outlined text-primary text-sm">verified</span>
+</div>
+</div>
+<button class="w-full py-3 rounded-lg border border-white/10 hover:bg-white/5 transition-all font-semibold flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg text-slate-400">edit</span>
+                                        Edit Profile
+                                    </button>
+</div>
+</div>
+</section>
+<section class="liquid-glass rounded-xl p-6 bg-primary/5">
+<h4 class="font-bold mb-2">Usage Summary</h4>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-xs mb-1">
+<span class="text-slate-400">Credits Remaining</span>
+<span class="text-slate-200">12,450 / 15,000</span>
+</div>
+<div class="w-full bg-slate-800 rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 83%"></div>
+</div>
+</div>
+<button class="w-full bg-primary py-3 rounded-lg font-bold text-sm shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform">
+                                    Upgrade Plan
+                                </button>
+</div>
+</section>
+<section class="liquid-glass rounded-xl p-6 border-red-500/20">
+<h4 class="font-bold text-red-500 mb-2">Danger Zone</h4>
+<p class="text-xs text-slate-400 mb-4">Deleting your account is permanent and cannot be undone.</p>
+<button class="w-full py-2 rounded-lg border border-red-500/30 text-red-500 hover:bg-red-500/10 transition-all font-semibold text-sm">
+                                Delete Account
+                            </button>
+</section>
+</div>
+</div>
+</main>
+<footer class="px-6 lg:px-20 py-8 border-t border-white/5 mt-10">
+<div class="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
+<p>© 2024 alithea.AI. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="hover:text-primary" href="#">Terms of Service</a>
+<a class="hover:text-primary" href="#">Privacy Policy</a>
+<a class="hover:text-primary" href="#">Help Center</a>
+</div>
+</div>
+</footer>
+</div>
+</div>
+</body></html>

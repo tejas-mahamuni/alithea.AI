@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>alithea.AI - Deep Space Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1a6aff",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#0f1623",
+                        "space-accent": "#0ea5e9",
+                        "neon-green": "#10b981",
+                        "neon-red": "#f43f5e"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(15, 22, 35, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(26, 106, 255, 0.2);
+        }
+        .glow-border {
+            border: 1px solid rgba(26, 106, 255, 0.4);
+            box-shadow: 0 0 15px rgba(26, 106, 255, 0.1);
+        }
+        .neon-glow-green {
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+        }
+        .neon-glow-red {
+            box-shadow: 0 0 10px rgba(244, 63, 94, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex overflow-hidden">
+<aside class="w-64 glass-panel border-r border-primary/20 h-screen flex flex-col z-20">
+<div class="p-6 flex items-center gap-3">
+<div class="size-10 rounded-lg bg-gradient-to-br from-primary to-space-accent flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white">auto_awesome</span>
+</div>
+<div>
+<h1 class="text-lg font-bold tracking-tight">alithea.AI</h1>
+<p class="text-xs text-slate-400">Deep Space AI</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-2 mt-4">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary/20 text-primary border border-primary/30" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 text-slate-400 transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-medium text-sm">Classification</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 text-slate-400 transition-colors" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-medium text-sm">Activity</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 text-slate-400 transition-colors" href="#">
+<span class="material-symbols-outlined">memory</span>
+<span class="font-medium text-sm">AI Models</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 text-slate-400 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium text-sm">Settings</span>
+</a>
+</nav>
+<div class="p-4">
+<button class="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white font-bold py-3 rounded-xl transition-all shadow-lg shadow-primary/25">
+<span class="material-symbols-outlined text-sm">add</span>
+<span class="text-sm">New Analysis</span>
+</button>
+</div>
+</aside>
+<main class="flex-1 flex flex-col h-screen overflow-y-auto relative">
+<div class="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/10 blur-[120px] rounded-full -z-10"></div>
+<div class="absolute bottom-0 left-0 w-[300px] h-[300px] bg-space-accent/10 blur-[100px] rounded-full -z-10"></div>
+<header class="h-20 glass-panel sticky top-0 z-10 px-8 flex items-center justify-between border-b border-primary/20">
+<div class="flex items-center gap-4">
+<h2 class="text-xl font-bold tracking-tight">Classification Overview</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-slate-400">search</span>
+<input class="bg-background-dark/50 border border-primary/20 rounded-xl pl-10 pr-4 py-2 text-sm focus:ring-primary focus:border-primary w-64 placeholder:text-slate-500" placeholder="Search neural patterns..." type="text"/>
+</div>
+<div class="flex items-center gap-3 border-l border-primary/20 pl-6">
+<button class="size-10 rounded-xl glass-panel flex items-center justify-center hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-slate-300">notifications</span>
+</button>
+<div class="flex items-center gap-3 pl-2">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-semibold">Dr. Aris Thorne</p>
+<p class="text-xs text-slate-400">Senior Researcher</p>
+</div>
+<div class="size-10 rounded-full glow-border overflow-hidden bg-primary/20">
+<img class="w-full h-full object-cover" data-alt="Profile avatar of Dr Thorne" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfqlzTWR2YZfuFJ6yuq02dB9oexTcUxn2FWvSybCZl7fFQCML_WyNpsV_7wMUe-NVd2b8yNGjp1uvXK6sZZZoHhSEYqHIkMcQTZolM3hSKguoR37UKzzjvMq7ZE7IdeublVwGvCmYNiwPNKvxpwczzX98ajvcL8bT_9jz9Ps17rF5HsQdMzDMh3gD8TY4lZ07zFJdrl6WWup0oSLfQLOqx8bksZ0C5Oar5lqanRbCWC7vsck8Cn9P0WvZ8ir4bltN-hZmEZahA1VE"/>
+</div>
+</div>
+</div>
+</div>
+</header>
+<div class="p-8 space-y-8">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 glass-panel glow-border p-6 rounded-2xl flex flex-col">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="text-lg font-bold">Neural Classification Breakdown</h3>
+<p class="text-sm text-slate-400">Real-time inference distribution</p>
+</div>
+<div class="px-3 py-1 bg-neon-green/10 text-neon-green border border-neon-green/30 rounded-full text-xs font-bold neon-glow-green">
+                            +12.4% EFFICIENCY
+                        </div>
+</div>
+<div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+<div class="relative flex justify-center">
+<div class="size-48 rounded-full border-[12px] border-primary/10 flex items-center justify-center relative">
+<div class="absolute inset-0 rounded-full border-[12px] border-transparent border-t-primary border-r-space-accent rotate-45"></div>
+<div class="text-center">
+<p class="text-4xl font-black text-white">98.4<span class="text-lg">%</span></p>
+<p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Accuracy</p>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<div class="space-y-1">
+<div class="flex justify-between text-xs font-bold mb-1">
+<span class="text-slate-300 flex items-center gap-2"><span class="size-2 rounded-full bg-primary"></span>Image Recognition</span>
+<span>42%</span>
+</div>
+<div class="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 42%"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-xs font-bold mb-1">
+<span class="text-slate-300 flex items-center gap-2"><span class="size-2 rounded-full bg-space-accent"></span>Natural Language</span>
+<span>31%</span>
+</div>
+<div class="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-space-accent rounded-full" style="width: 31%"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-xs font-bold mb-1">
+<span class="text-slate-300 flex items-center gap-2"><span class="size-2 rounded-full bg-neon-green"></span>Code Analysis</span>
+<span>18%</span>
+</div>
+<div class="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-neon-green rounded-full" style="width: 18%"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-xs font-bold mb-1">
+<span class="text-slate-300 flex items-center gap-2"><span class="size-2 rounded-full bg-slate-500"></span>Audio Processing</span>
+<span>9%</span>
+</div>
+<div class="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-slate-500 rounded-full" style="width: 9%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-6">
+<div class="glass-panel glow-border p-5 rounded-2xl flex flex-col gap-4">
+<h3 class="text-sm font-bold uppercase tracking-wider text-slate-400">Quick Actions</h3>
+<div class="grid grid-cols-2 gap-3">
+<button class="p-4 rounded-xl glass-panel hover:bg-primary/10 transition-all flex flex-col items-center gap-2 group">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">upload_file</span>
+<span class="text-xs font-bold">Import Data</span>
+</button>
+<button class="p-4 rounded-xl glass-panel hover:bg-primary/10 transition-all flex flex-col items-center gap-2 group">
+<span class="material-symbols-outlined text-space-accent group-hover:scale-110 transition-transform">model_training</span>
+<span class="text-xs font-bold">Retrain</span>
+</button>
+<button class="p-4 rounded-xl glass-panel hover:bg-primary/10 transition-all flex flex-col items-center gap-2 group">
+<span class="material-symbols-outlined text-neon-green group-hover:scale-110 transition-transform">ios_share</span>
+<span class="text-xs font-bold">Export API</span>
+</button>
+<button class="p-4 rounded-xl glass-panel hover:bg-primary/10 transition-all flex flex-col items-center gap-2 group">
+<span class="material-symbols-outlined text-neon-red group-hover:scale-110 transition-transform">dangerous</span>
+<span class="text-xs font-bold">Hard Reset</span>
+</button>
+</div>
+</div>
+<div class="glass-panel glow-border p-5 rounded-2xl flex-1 flex flex-col justify-center text-center">
+<div class="size-16 mx-auto rounded-full bg-primary/20 flex items-center justify-center mb-4 neon-glow-green border border-primary/30">
+<span class="material-symbols-outlined text-primary text-3xl">hub</span>
+</div>
+<h4 class="font-bold">System Health: Optimal</h4>
+<p class="text-xs text-slate-400 mt-2 italic">"Current latency is 14ms across all galactic nodes."</p>
+</div>
+</div>
+</div>
+<div class="glass-panel glow-border rounded-2xl overflow-hidden">
+<div class="px-6 py-5 border-b border-primary/20 flex items-center justify-between">
+<h3 class="font-bold text-lg">Recent Neural Activity</h3>
+<button class="text-primary text-sm font-bold hover:underline">View All Logs</button>
+</div>
+<div class="divide-y divide-primary/10">
+<div class="px-6 py-4 flex items-center justify-between hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-lg glass-panel flex items-center justify-center">
+<span class="material-symbols-outlined text-neon-green">verified</span>
+</div>
+<div>
+<p class="text-sm font-bold">Anomaly Detection - Deep Scan Alpha</p>
+<p class="text-xs text-slate-400">Classified as 'Low Risk' pattern</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<p class="text-xs font-bold text-neon-green">STABLE SIGNAL</p>
+<p class="text-[10px] text-slate-500 uppercase">2 mins ago</p>
+</div>
+<span class="material-symbols-outlined text-slate-500">more_vert</span>
+</div>
+</div>
+<div class="px-6 py-4 flex items-center justify-between hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-lg glass-panel flex items-center justify-center">
+<span class="material-symbols-outlined text-neon-red">warning</span>
+</div>
+<div>
+<p class="text-sm font-bold">Packet Intercept - Node 04</p>
+<p class="text-xs text-slate-400">Suspicious recurrent heuristic detected</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<p class="text-xs font-bold text-neon-red">NEG. SIGNAL</p>
+<p class="text-[10px] text-slate-500 uppercase">14 mins ago</p>
+</div>
+<span class="material-symbols-outlined text-slate-500">more_vert</span>
+</div>
+</div>
+<div class="px-6 py-4 flex items-center justify-between hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-lg glass-panel flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">psychology</span>
+</div>
+<div>
+<p class="text-sm font-bold">LLM Synthesis - Project Nebula</p>
+<p class="text-xs text-slate-400">New knowledge graph connection established</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<p class="text-xs font-bold text-primary">POS. SIGNAL</p>
+<p class="text-[10px] text-slate-500 uppercase">48 mins ago</p>
+</div>
+<span class="material-symbols-outlined text-slate-500">more_vert</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<footer class="mt-auto p-8 pt-0 opacity-50">
+<div class="flex items-center justify-between text-xs text-slate-400">
+<p>© 2024 alithea.AI - Neural Core v4.8.2</p>
+<div class="flex gap-6">
+<a class="hover:text-primary transition-colors" href="#">Documentation</a>
+<a class="hover:text-primary transition-colors" href="#">API Status</a>
+<a class="hover:text-primary transition-colors" href="#">Support</a>
+</div>
+</div>
+</footer>
+</main>
+</body></html>

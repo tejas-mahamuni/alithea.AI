@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>alithea.AI - Deep Space Text Analysis</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1a6aff",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#080c14",
+                        "nebula-purple": "#6366f1",
+                        "nebula-pink": "#d946ef",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .liquid-glass {
+            background: linear-gradient(135deg, #1a6aff 0%, #00d4ff 100%);
+            box-shadow: 0 0 20px rgba(26, 106, 255, 0.4), inset 0 0 12px rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        .cosmic-bg {
+            background: radial-gradient(circle at 50% -20%, rgba(26, 106, 255, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 0% 100%, rgba(99, 102, 241, 0.1) 0%, transparent 40%);
+        }
+        .neon-ai-high {
+            background: rgba(239, 68, 68, 0.2);
+            border-bottom: 2px solid #ef4444;
+            color: #fca5a5;
+        }
+        .neon-ai-low {
+            background: rgba(34, 197, 94, 0.2);
+            border-bottom: 2px solid #22c55e;
+            color: #86efac;
+        }
+    </style>
+</head>
+<body class="bg-background-dark font-display text-slate-100 min-h-screen cosmic-bg selection:bg-primary/30">
+<div class="relative flex min-h-screen flex-col overflow-x-hidden">
+<!-- Navigation -->
+<header class="flex items-center justify-between px-6 lg:px-12 py-6 border-b border-white/10 glass-panel sticky top-0 z-50">
+<div class="flex items-center gap-3">
+<div class="size-10 bg-primary rounded-lg flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white text-2xl">auto_awesome</span>
+</div>
+<h2 class="text-xl font-black tracking-tighter text-white">alithea.AI</h2>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium text-slate-300 hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-medium text-slate-300 hover:text-primary transition-colors" href="#">History</a>
+<a class="text-sm font-medium text-slate-300 hover:text-primary transition-colors" href="#">API Docs</a>
+<a class="text-sm font-medium text-slate-300 hover:text-primary transition-colors" href="#">Pricing</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-white/5 text-slate-400 hover:text-white transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-10 w-10 rounded-full border-2 border-primary/50 p-0.5">
+<img alt="User profile avatar" class="rounded-full w-full h-full object-cover" data-alt="Cyberpunk style user profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDljpOc5gLXSAYiuUA9Cu2TRh_6aBiXevigoeiAh91DsXjlWCQlsU6sMruUzVUKA8xRRsdyEyOnSSOiEpSBdyfTDuwmYPt_LvWuNoeS822L45MZ5rc3NZjNOp8QCf-bKjmd7tFLYJCo3yPrfEAGotQrBsHXv0sLFxYLTeQ4XdkV22VucocpOI1zT0LRB1m5_C2Iwzle77t9ZfdR1RRUSqarMJAXL651d-TUcBkcecovpHLYrjn8_cJgYKts1T1e1yfJ4P6ipn9dn4g"/>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center px-4 py-12 lg:py-20 max-w-7xl mx-auto w-full">
+<!-- Hero Section -->
+<div class="text-center mb-12 space-y-4">
+<div class="inline-flex items-center px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold tracking-widest uppercase mb-4">
+                    Deep Space Text Analysis Engine
+                </div>
+<h1 class="text-5xl lg:text-7xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white to-slate-500">
+                    Cosmic Precision Detection
+                </h1>
+<p class="text-slate-400 text-lg lg:text-xl max-w-2xl mx-auto font-light">
+                    Unmask synthetic content with our advanced neural forensics. Analyze text patterns across the digital galaxy.
+                </p>
+</div>
+<!-- Main Interface Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 w-full">
+<!-- Input Section -->
+<div class="lg:col-span-7 flex flex-col gap-6">
+<div class="glass-panel rounded-xl p-1 relative group">
+<div class="absolute -top-3 left-6 px-3 py-1 bg-background-dark border border-white/10 rounded-full text-[10px] font-bold text-slate-500 uppercase tracking-widest z-10">
+                            Source Text Input
+                        </div>
+<textarea class="w-full h-[500px] bg-transparent border-none focus:ring-0 text-slate-200 placeholder:text-slate-600 text-lg leading-relaxed p-8 rounded-xl resize-none" placeholder="Paste your transmissions here for cosmic validation...">The convergence of artificial intelligence and human creativity has sparked a new era of digital expression. As large language models become increasingly sophisticated, the boundaries between human-generated and machine-synthesized content begin to blur. This text exemplifies a typical hybrid structure where semantic consistency remains high while certain syntactic markers might suggest non-biological origin. Statistical entropy within these sentences often reveals the hidden signatures of predictive transformers.</textarea>
+</div>
+<button class="liquid-glass w-full py-5 rounded-xl text-white font-bold text-lg flex items-center justify-center gap-3 hover:scale-[1.01] active:scale-[0.99] group shadow-2xl">
+<span class="material-symbols-outlined group-hover:rotate-180 transition-transform duration-500">flare</span>
+                        Analyze Transmission
+                    </button>
+</div>
+<!-- Analysis Sidebar -->
+<div class="lg:col-span-5 flex flex-col gap-8">
+<!-- Verdict Card -->
+<div class="glass-panel rounded-xl p-8 flex flex-col items-center justify-center text-center">
+<div class="mb-6 relative">
+<svg class="size-48 -rotate-90">
+<circle class="text-white/5" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-dasharray="552.92" stroke-dashoffset="11" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-5xl font-black text-white">98%</span>
+<span class="text-xs font-bold text-slate-500 tracking-tighter uppercase">Confidence</span>
+</div>
+</div>
+<div class="space-y-2">
+<span class="inline-block px-4 py-1.5 rounded-full bg-red-500/20 text-red-500 border border-red-500/30 text-sm font-black uppercase tracking-widest shadow-[0_0_15px_rgba(239,68,68,0.3)]">
+                                AI Generated
+                            </span>
+<h3 class="text-2xl font-bold text-slate-100 pt-2">Verdict: Synthetic</h3>
+<p class="text-sm text-slate-400">Analysis indicates high probability of LLM origin through structural entropy evaluation.</p>
+</div>
+</div>
+<!-- Highlighted Segments -->
+<div class="glass-panel rounded-xl overflow-hidden">
+<div class="px-6 py-4 border-b border-white/10 bg-white/5 flex justify-between items-center">
+<h4 class="text-xs font-bold text-slate-300 uppercase tracking-widest">Neural Breakdown</h4>
+<span class="material-symbols-outlined text-slate-400 text-sm">info</span>
+</div>
+<div class="p-6 space-y-4">
+<div class="space-y-3">
+<div class="p-4 rounded-lg bg-white/5 border border-white/10">
+<p class="text-sm leading-relaxed">
+                                        "...this text <span class="neon-ai-high px-1 rounded">exemplifies a typical hybrid structure</span> where semantic consistency remains high while..."
+                                    </p>
+<div class="mt-3 flex items-center justify-between">
+<span class="text-[10px] font-bold text-red-400 uppercase">Highly Probable AI</span>
+<span class="text-[10px] font-bold text-slate-500">99.4% likelihood</span>
+</div>
+</div>
+<div class="p-4 rounded-lg bg-white/5 border border-white/10">
+<p class="text-sm leading-relaxed">
+                                        "<span class="neon-ai-low px-1 rounded">The convergence of artificial intelligence</span> and human creativity has sparked..."
+                                    </p>
+<div class="mt-3 flex items-center justify-between">
+<span class="text-[10px] font-bold text-green-400 uppercase">Human-like variance</span>
+<span class="text-[10px] font-bold text-slate-500">12.1% likelihood</span>
+</div>
+</div>
+<div class="p-4 rounded-lg bg-white/5 border border-white/10">
+<p class="text-sm leading-relaxed">
+                                        "...statistical entropy within these sentences <span class="neon-ai-high px-1 rounded">reveals the hidden signatures</span> of predictive..."
+                                    </p>
+<div class="mt-3 flex items-center justify-between">
+<span class="text-[10px] font-bold text-red-400 uppercase">Highly Probable AI</span>
+<span class="text-[10px] font-bold text-slate-500">97.8% likelihood</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Stats -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 w-full mt-16 border-t border-white/10 pt-12">
+<div class="flex flex-col gap-1">
+<span class="text-slate-500 text-xs font-bold uppercase tracking-widest">Characters Analyzed</span>
+<span class="text-2xl font-bold text-white">4,281</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-slate-500 text-xs font-bold uppercase tracking-widest">Processing Time</span>
+<span class="text-2xl font-bold text-white">142ms</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-slate-500 text-xs font-bold uppercase tracking-widest">Burstiness Score</span>
+<span class="text-2xl font-bold text-white">12.4</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-slate-500 text-xs font-bold uppercase tracking-widest">Perplexity Index</span>
+<span class="text-2xl font-bold text-white">45.2</span>
+</div>
+</div>
+</main>
+<footer class="mt-auto px-12 py-8 border-t border-white/5 text-center">
+<p class="text-slate-600 text-xs tracking-widest uppercase">
+                © 2024 alithea.AI — Secured by Deep Space Encryption
+            </p>
+</footer>
+</div>
+</body></html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>alithea.AI | Deep Space Forensic Lab</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1a6aff",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#0f1623",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(26, 106, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glow-blue {
+            box-shadow: 0 0 20px rgba(26, 106, 255, 0.2);
+        }
+        .heatmap-overlay {
+            background: radial-gradient(circle at 40% 40%, rgba(255, 0, 0, 0.4) 0%, rgba(255, 255, 0, 0.3) 30%, rgba(0, 255, 0, 0.1) 60%, transparent 100%);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<header class="flex items-center justify-between border-b border-white/10 px-6 py-4 lg:px-20 glass-panel sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<div class="size-8 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M36.7273 44C33.9891 44 31.6043 39.8386 30.3636 33.69C29.123 39.8386 26.7382 44 24 44C21.2618 44 18.877 39.8386 17.6364 33.69C16.3957 39.8386 14.0109 44 11.2727 44C7.25611 44 4 35.0457 4 24C4 12.9543 7.25611 4 11.2727 4C14.0109 4 16.3957 8.16144 17.6364 14.31C18.877 8.16144 21.2618 4 24 4C26.7382 4 29.123 8.16144 30.3636 14.31C31.6043 8.16144 33.9891 4 36.7273 4C40.7439 4 44 12.9543 44 24C44 35.0457 40.7439 44 36.7273 44Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-xl font-bold tracking-tight">alithea.AI</h2>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium text-primary border-b-2 border-primary pb-1" href="#">Forensics</a>
+<a class="text-sm font-medium text-slate-400 hover:text-slate-100 transition-colors" href="#">Integrity</a>
+<a class="text-sm font-medium text-slate-400 hover:text-slate-100 transition-colors" href="#">API Docs</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-10 w-10 rounded-full border border-primary/50 p-0.5">
+<img class="rounded-full h-full w-full object-cover" data-alt="User profile avatar portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcaVj1yLnYK1BZ2cM90iixj7Be0j7a-5hOFoyQccCyr9Kj6XSTih3SnonksfTAiy772CNEpogC6G8F7JYHSCo4p6IcYZ7nF1kUDD5t95zp_Erw1jM0X1Jznl3QKk2e1eOT0vODVkyQXPID_kIt2LLwsaH00yLS-5UC6Wsj9ZsAgBEnfjdSOEQKvwp794MBiKOvlLDEIprwtOK_AyotzDzvBCjRlcD-6xXLd4xLftBKTqGQXHXC20EUodVSyYVG9Roh0DmgJunk7n0"/>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col lg:flex-row gap-6 p-6 lg:p-10 max-w-[1600px] mx-auto w-full">
+<div class="w-full lg:w-1/3 flex flex-col gap-6">
+<div class="flex flex-col gap-2">
+<span class="text-primary text-xs font-bold uppercase tracking-widest">Digital Forensics Suite</span>
+<h1 class="text-4xl font-black tracking-tight leading-none">Deep Space Lab</h1>
+<p class="text-slate-400 text-sm mt-2">Next-generation image integrity and synthetic content detection.</p>
+</div>
+<div class="glass-panel rounded-xl p-8 border-dashed border-primary/30 glow-blue flex flex-col items-center justify-center text-center group cursor-pointer hover:border-primary/60 transition-all min-h-[300px]">
+<div class="size-16 rounded-full bg-primary/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">cloud_upload</span>
+</div>
+<h3 class="text-lg font-bold">Upload Evidence</h3>
+<p class="text-slate-400 text-sm mt-1 mb-6">Drag and drop files here or click to browse. Supports JPG, PNG, WEBP.</p>
+<button class="bg-primary hover:bg-primary/90 text-white font-bold py-2.5 px-6 rounded-lg transition-all shadow-lg shadow-primary/20">
+                        Select Image
+                    </button>
+</div>
+<div class="glass-panel rounded-xl p-6">
+<h4 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">history</span> Recent Analysis
+                    </h4>
+<div class="space-y-4">
+<div class="flex items-center gap-3 p-3 rounded-lg bg-white/5 hover:bg-white/10 transition-colors">
+<div class="size-10 rounded bg-slate-800 overflow-hidden">
+<img class="object-cover size-full" data-alt="Thumbnail of AI generated landscape" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgy4ervV8DylAbiRruUI6EhnognaCYF2TiI6DlRPTEHsTsxuFBQiBcS1u6XeJUm7_7m0fxwTtqYlbLfU9eOvtg7-BQ13itadXirDXGyGO-1Jo3NBYD0xpFV2N_dfBHSwRZvP6SeUrN1qKSXyoCiSigDZu_6Fz7AVtuiN_jG6Dc1ws6MzT7B9CqcX0oJCJfstHRaXLk8L_ZgKzquv1VztAGrmctArjqR78jrXBD1Eq-ee_1Y8fl_N9oX-htn1U-3wdvo4_QL40XYd8"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-bold truncate">landscape_gen_v4.jpg</p>
+<p class="text-[10px] text-slate-500 uppercase">2 mins ago</p>
+</div>
+<span class="text-red-400 text-[10px] font-bold px-2 py-0.5 bg-red-400/10 rounded border border-red-400/20">AI</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-white/5 hover:bg-white/10 transition-colors">
+<div class="size-10 rounded bg-slate-800 overflow-hidden">
+<img class="object-cover size-full" data-alt="Thumbnail of real banana photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLbigiLOz2vnGx5vO3cx2IM_ifZ1novHDwqqpb91myxMw9LlXEoldhTew38r1lsy1EHDAR8vm-CFO3pSFyJtHWx19_mk_SWl0Z7cfdr3velTzzrrr89EfGg5YAhGdVKrQHcBQx9b5V815yFnxWKx4JaLXgjKUiPOrQeqBAlpUa9ws3UdPDkge65zpq7C6gGJdUF_6_qca4jWhwir5d4_npdeBmx0J_6Wy9WqyJ-bnxRW8j65ccFTPELpdTEutzRJGPeFVI5m3CMh8"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-xs font-bold truncate">IMG_4829.png</p>
+<p class="text-[10px] text-slate-500 uppercase">1 hour ago</p>
+</div>
+<span class="text-emerald-400 text-[10px] font-bold px-2 py-0.5 bg-emerald-400/10 rounded border border-emerald-400/20">REAL</span>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full lg:w-2/3 flex flex-col gap-6">
+<div class="glass-panel rounded-xl overflow-hidden relative group">
+<div class="absolute top-4 left-4 z-10 flex gap-2">
+<span class="bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/10 text-[10px] font-bold uppercase tracking-widest flex items-center gap-1">
+<span class="material-symbols-outlined text-xs text-primary">zoom_in</span> Forensic View
+                        </span>
+<span class="bg-primary/20 backdrop-blur-md px-3 py-1.5 rounded-lg border border-primary/30 text-[10px] font-bold uppercase tracking-widest flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-xs">analytics</span> Grad-CAM Heatmap
+                        </span>
+</div>
+<div class="relative w-full aspect-video bg-slate-900 flex items-center justify-center">
+<img class="object-contain w-full h-full opacity-60" data-alt="Main analysis image preview with abstract gradients" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBq5Q4gq7bK8t_YYKJ9HyScEltqgmz4KgqP2hp4-8iczApsVwN4472CJ3BENJpTxeNaRw3Atj4QWiX-i5u8baUXTvHScWRpRGzCc8bj4lnV7dp0ctO65IKHBqCfWoWZ-G_8CVdbUljICoAZnSohBL6Qw_3Jk6oiuujL07XH1PMO_8YgFeoxvp1curqcxUb-hTIB7m0X_UPaWRkZf-086u9mWHYAbaRsmpN-HQU1AZ23Sc4s7Ic4s8F1fwXm186a2QJHjyTwF96cBt8"/>
+<div class="absolute inset-0 heatmap-overlay mix-blend-color-dodge pointer-events-none"></div>
+<div class="absolute inset-0 border-[20px] border-transparent group-hover:border-primary/5 transition-all"></div>
+<div class="absolute bottom-6 right-6">
+<div class="glass-panel p-4 rounded-xl border-primary/40 glow-blue">
+<p class="text-[10px] uppercase font-bold text-slate-400 mb-1">Final Verdict</p>
+<div class="flex items-center gap-3">
+<span class="text-3xl font-black text-white tracking-tighter shadow-primary">AI GENERATED</span>
+<div class="h-8 w-[2px] bg-white/20"></div>
+<div class="text-right">
+<p class="text-xs font-bold text-primary">98.4%</p>
+<p class="text-[10px] text-slate-500 font-medium">Confidence</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="glass-panel p-6 rounded-xl relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-5xl">grain</span>
+</div>
+<p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Noise Analysis</p>
+<div class="flex items-end gap-2 mb-2">
+<h5 class="text-3xl font-black text-white">4.2</h5>
+<span class="text-xs text-slate-500 mb-1">σ variance</span>
+</div>
+<div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%] rounded-full"></div>
+</div>
+<p class="text-[10px] mt-3 text-slate-400 font-medium italic">Anomalous pattern detected in high-freq spectrum.</p>
+</div>
+<div class="glass-panel p-6 rounded-xl relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-5xl">grid_view</span>
+</div>
+<p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Pixel Consistency</p>
+<div class="flex items-end gap-2 mb-2">
+<h5 class="text-3xl font-black text-white">92%</h5>
+<span class="text-xs text-slate-500 mb-1">Irregularity</span>
+</div>
+<div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[92%] rounded-full"></div>
+</div>
+<p class="text-[10px] mt-3 text-slate-400 font-medium italic">Repeating GAN artifacts found in center-left quadrant.</p>
+</div>
+<div class="glass-panel p-6 rounded-xl relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-5xl">memory</span>
+</div>
+<p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Model Origin</p>
+<div class="flex items-center gap-2 mb-2">
+<h5 class="text-xl font-black text-white">SDXL-Base</h5>
+</div>
+<div class="flex flex-wrap gap-2 mt-4">
+<span class="text-[10px] font-bold px-2 py-1 bg-white/5 rounded border border-white/10">Latent Diffusion</span>
+<span class="text-[10px] font-bold px-2 py-1 bg-white/5 rounded border border-white/10">V-Prediction</span>
+</div>
+<p class="text-[10px] mt-3 text-slate-400 font-medium italic">Signature matches Stability AI weights.</p>
+</div>
+</div>
+</div>
+</main>
+<footer class="border-t border-white/10 px-6 py-8 mt-10">
+<div class="max-w-[1600px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-2 text-slate-500">
+<span class="material-symbols-outlined text-sm">verified_user</span>
+<span class="text-xs font-medium tracking-tight uppercase">alithea.AI Forensic Node: #XF-2049-Ω</span>
+</div>
+<div class="flex gap-8">
+<a class="text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-primary transition-colors" href="#">Contact Support</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<div class="size-2 bg-emerald-500 rounded-full animate-pulse"></div>
+<span class="text-[10px] font-bold uppercase text-slate-400">System Online</span>
+</div>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

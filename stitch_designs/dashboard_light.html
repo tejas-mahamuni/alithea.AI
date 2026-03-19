@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>alithea.AI Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1a6aff",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#0f1623",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1.25rem", // 20px corner radius
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-sidebar {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8), 0 8px 32px rgba(0, 0, 0, 0.03);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.02);
+            border-radius: 1.25rem; /* 20px */
+        }
+        .liquid-button {
+            position: relative;
+            background: linear-gradient(135deg, #1a6aff 0%, #0055ff 100%);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+        }
+        .liquid-button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+        }
+        .liquid-button:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 24px rgba(26, 106, 255, 0.35);
+        }
+        .liquid-button:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* Nav Item Transition Styles */
+        .nav-container {
+            position: relative;
+        }
+        .nav-indicator {
+            position: absolute;
+            height: 48px; /* Height of nav items */
+            background: linear-gradient(135deg, #1a6aff 0%, #0055ff 100%);
+            border-radius: 9999px;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 0;
+            pointer-events: none;
+            box-shadow: 0 4px 15px rgba(26, 106, 255, 0.25);
+        }
+        .nav-item {
+            position: relative;
+            z-index: 1;
+            transition: color 0.4s ease;
+        }
+        .nav-item.active {
+            color: white;
+        }
+        .nav-item.active .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1;
+        }
+
+        /* Glass highlight effect for hover */
+        .glass-highlight {
+            position: relative;
+            overflow: hidden;
+        }
+        .glass-highlight::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.6s;
+        }
+        .glass-highlight:hover::before {
+            left: 100%;
+        }
+
+        .liquid-blob {
+            position: absolute;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen overflow-x-hidden">
+<!-- Background Blobs -->
+<div class="liquid-blob bg-primary w-[500px] h-[500px] top-[-10%] left-[-5%] rounded-full"></div>
+<div class="liquid-blob bg-blue-400 w-[400px] h-[400px] bottom-[10%] right-[-5%] rounded-full"></div>
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-72 glass-sidebar m-4 mr-0 rounded-[2rem] flex flex-col justify-between p-7">
+<div class="flex flex-col gap-10">
+<div class="flex items-center gap-3 px-2">
+<div class="w-11 h-11 liquid-button rounded-xl flex items-center justify-center text-white shadow-lg glass-highlight">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight">alithea.AI</h1>
+</div>
+<nav class="nav-container flex flex-col gap-2" id="sidebar-nav">
+<!-- Nav indicator will be positioned by script -->
+<div class="nav-indicator" id="nav-indicator" style="top: 0; width: 100%;"></div>
+<a class="nav-item active flex items-center gap-3 px-5 py-3.5 rounded-full text-white" href="#" onclick="moveIndicator(this)">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-semibold text-sm">Dashboard</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-5 py-3.5 rounded-full text-slate-600 hover:text-primary transition-all" href="#" onclick="moveIndicator(this)">
+<span class="material-symbols-outlined">description</span>
+<span class="font-medium text-sm">Text Detection</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-5 py-3.5 rounded-full text-slate-600 hover:text-primary transition-all" href="#" onclick="moveIndicator(this)">
+<span class="material-symbols-outlined">image</span>
+<span class="font-medium text-sm">Image Detection</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-5 py-3.5 rounded-full text-slate-600 hover:text-primary transition-all" href="#" onclick="moveIndicator(this)">
+<span class="material-symbols-outlined">history</span>
+<span class="font-medium text-sm">History</span>
+</a>
+<div class="my-4 border-t border-slate-200/40"></div>
+<a class="nav-item flex items-center gap-3 px-5 py-3.5 rounded-full text-slate-600 hover:text-primary transition-all" href="#" onclick="moveIndicator(this)">
+<span class="material-symbols-outlined">person</span>
+<span class="font-medium text-sm">Profile</span>
+</a>
+<a class="nav-item flex items-center gap-3 px-5 py-3.5 rounded-full text-slate-600 hover:text-primary transition-all" href="#" onclick="moveIndicator(this)">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium text-sm">Settings</span>
+</a>
+</nav>
+</div>
+<div class="p-5 glass-card !bg-white/30 !border-white/20">
+<p class="text-[10px] uppercase tracking-widest font-bold text-primary/70 mb-1">Current Plan</p>
+<p class="text-sm font-bold mb-3">Pro Researcher</p>
+<div class="w-full bg-slate-200/50 rounded-full h-1.5 mb-2 overflow-hidden">
+<div class="bg-primary h-1.5 rounded-full w-[75%]"></div>
+</div>
+<p class="text-[10px] text-slate-500">750/1000 requests used</p>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col overflow-hidden">
+<!-- Top Bar -->
+<header class="h-20 flex items-center justify-between px-10 mt-4 mx-4 glass-sidebar rounded-[2rem]">
+<div>
+<h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Dashboard</h2>
+<p class="text-xs text-slate-500 font-medium">Analyze your content with precision.</p>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative w-80">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+<input class="w-full pl-12 pr-4 py-2.5 bg-white/40 backdrop-blur-md rounded-full border-none focus:ring-2 focus:ring-primary/20 text-sm placeholder:text-slate-400" placeholder="Search detections..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<button class="w-10 h-10 bg-white/40 backdrop-blur-md border border-white/40 rounded-full flex items-center justify-center text-slate-600 hover:bg-white/60 transition-all hover:scale-105 active:scale-95 glass-highlight">
+<span class="material-symbols-outlined text-xl">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full border-2 border-white shadow-sm overflow-hidden bg-slate-200 cursor-pointer hover:scale-105 transition-transform" data-alt="User avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDHvyzN82cFKbrb0dzxY5nwFX-ufsII0jomLl7IuObME_0qaTp17GcAZ4oQD1praj5DUTvi8E_4bgS7SWit3EzHGr_PV2r-wuMobVTrKDeZ_xdBqCxaHomCcODEs7GTOS74wYCpDNqBxkTasSYwWwu1joa4BKUU1i8Jidq39kORm88p8NbThvoswfc9rEst8zTAT7wI8fXXGY-3dTP-jLeyok0XHIwJi0o8r2epK5TFTKW5O5AukzCqlQIBbAmOllOVuoK3pL_2RwY'); background-size: cover;"></div>
+</div>
+</div>
+</header>
+<!-- Dashboard Grid -->
+<div class="flex-1 p-8 overflow-y-auto">
+<div class="grid grid-cols-12 gap-6">
+<!-- Quick Actions Row -->
+<div class="col-span-12 lg:col-span-8 glass-card p-8 flex flex-col md:flex-row gap-6 items-center justify-between">
+<div class="max-w-md">
+<h3 class="text-xl font-bold mb-1.5">New Content Analysis</h3>
+<p class="text-sm text-slate-500 leading-relaxed">Instantly detect AI generated patterns in text or images using our neural engine.</p>
+</div>
+<div class="flex gap-4">
+<button class="liquid-button text-white px-7 py-3.5 rounded-full font-bold flex items-center gap-2 shadow-lg glass-highlight">
+<span class="material-symbols-outlined text-lg">text_snippet</span>
+                                Detect Text
+                            </button>
+<button class="bg-slate-900 text-white px-7 py-3.5 rounded-full font-bold flex items-center gap-2 hover:bg-slate-800 hover:scale-[1.05] transition-all active:scale-95 shadow-lg glass-highlight">
+<span class="material-symbols-outlined text-lg">add_a_photo</span>
+                                Detect Image
+                            </button>
+</div>
+</div>
+<!-- AI Detection Summary -->
+<div class="col-span-12 lg:col-span-4 glass-card p-8 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-6">
+<h3 class="text-xl font-bold">Daily Stats</h3>
+<span class="bg-green-100/60 backdrop-blur-sm text-green-700 text-[10px] font-bold px-2.5 py-1 rounded-full">+12% vs Yesterday</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="text-xs font-semibold text-slate-400 mb-1">Total Analyses</p>
+<p class="text-3xl font-black text-slate-900 tracking-tight">1,284</p>
+</div>
+<div>
+<p class="text-xs font-semibold text-slate-400 mb-1">Avg Confidence</p>
+<p class="text-3xl font-black text-slate-900 tracking-tight">98.2%</p>
+</div>
+</div>
+<div class="mt-6 flex gap-1.5">
+<div class="h-1.5 flex-1 bg-primary rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary rounded-full"></div>
+<div class="h-1.5 flex-1 bg-primary rounded-full"></div>
+<div class="h-1.5 flex-1 bg-slate-200/50 rounded-full"></div>
+</div>
+</div>
+<!-- Statistics Chart -->
+<div class="col-span-12 lg:col-span-5 glass-card p-8">
+<h3 class="text-xl font-bold mb-8">Classification Breakdown</h3>
+<div class="flex items-center justify-around h-64">
+<div class="relative w-52 h-52 rounded-full border-[20px] border-slate-100/30 flex items-center justify-center">
+<div class="absolute inset-[-20px] rounded-full border-[20px] border-transparent border-t-primary border-r-primary/60 rotate-[45deg]"></div>
+<div class="text-center">
+<p class="text-4xl font-black">64%</p>
+<p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1">AI Content</p>
+</div>
+</div>
+<div class="flex flex-col gap-5">
+<div class="flex items-center gap-3">
+<div class="w-3.5 h-3.5 rounded-full bg-primary shadow-sm shadow-primary/40"></div>
+<span class="text-xs font-bold text-slate-700">AI Generated</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-3.5 h-3.5 rounded-full bg-primary/40 shadow-sm"></div>
+<span class="text-xs font-bold text-slate-700">Human Content</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-3.5 h-3.5 rounded-full bg-slate-200 shadow-sm"></div>
+<span class="text-xs font-bold text-slate-700">Mixed Source</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Activity -->
+<div class="col-span-12 lg:col-span-7 glass-card p-8">
+<div class="flex justify-between items-center mb-8">
+<h3 class="text-xl font-bold">Recent Activity</h3>
+<button class="text-primary text-xs font-bold hover:underline bg-primary/5 px-3 py-1.5 rounded-full transition-all hover:bg-primary/10">View all history</button>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 rounded-2xl hover:bg-white/40 transition-all border border-transparent hover:border-white/40 group cursor-pointer glass-highlight">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 rounded-2xl bg-blue-50/50 text-blue-500 flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div>
+<p class="text-sm font-bold group-hover:text-primary transition-colors">Marketing_Draft_v2.docx</p>
+<p class="text-[10px] text-slate-400 font-medium uppercase tracking-wider mt-0.5">Today at 14:20 • Text analysis</p>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<span class="px-3.5 py-1.5 bg-red-50/60 backdrop-blur-sm text-red-600 rounded-full text-[10px] font-bold border border-red-100/50">AI 94%</span>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 rounded-2xl hover:bg-white/40 transition-all border border-transparent hover:border-white/40 group cursor-pointer glass-highlight">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 rounded-2xl bg-purple-50/50 text-purple-500 flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined">image</span>
+</div>
+<div>
+<p class="text-sm font-bold group-hover:text-primary transition-colors">Product_Hero_Shot.png</p>
+<p class="text-[10px] text-slate-400 font-medium uppercase tracking-wider mt-0.5">Today at 12:45 • Image analysis</p>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<span class="px-3.5 py-1.5 bg-green-50/60 backdrop-blur-sm text-green-600 rounded-full text-[10px] font-bold border border-green-100/50">Human 99%</span>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 rounded-2xl hover:bg-white/40 transition-all border border-transparent hover:border-white/40 group cursor-pointer glass-highlight">
+<div class="flex items-center gap-5">
+<div class="w-12 h-12 rounded-2xl bg-blue-50/50 text-blue-500 flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div>
+<p class="text-sm font-bold group-hover:text-primary transition-colors">Blog_Post_Outline.txt</p>
+<p class="text-[10px] text-slate-400 font-medium uppercase tracking-wider mt-0.5">Yesterday at 18:12 • Text analysis</p>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<span class="px-3.5 py-1.5 bg-amber-50/60 backdrop-blur-sm text-amber-600 rounded-full text-[10px] font-bold border border-amber-100/50">Mixed 45%</span>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+        function moveIndicator(element) {
+            const indicator = document.getElementById('nav-indicator');
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            // Update indicator position and size
+            indicator.style.top = element.offsetTop + 'px';
+            indicator.style.height = element.offsetHeight + 'px';
+            
+            // Handle active state classes
+            navItems.forEach(item => {
+                item.classList.remove('active', 'text-white');
+                item.classList.add('text-slate-600');
+            });
+            
+            element.classList.add('active', 'text-white');
+            element.classList.remove('text-slate-600');
+        }
+
+        // Initialize indicator on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const activeItem = document.querySelector('.nav-item.active');
+            if (activeItem) {
+                const indicator = document.getElementById('nav-indicator');
+                indicator.style.top = activeItem.offsetTop + 'px';
+                indicator.style.height = activeItem.offsetHeight + 'px';
+            }
+        });
+    </script>
+</body></html>
