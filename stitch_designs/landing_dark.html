@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>alithea.AI - Precision AI Detection</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1a6aff",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#0f1623",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-navbar {
+            background: rgba(15, 22, 35, 0.7);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(26, 106, 255, 0.2);
+        }
+        .glass-card {
+            background: rgba(26, 106, 255, 0.05);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(26, 106, 255, 0.2);
+        }
+        .liquid-glass {
+            background: linear-gradient(135deg, #1a6aff 0%, #004dc7 100%);
+            box-shadow: 0 4px 15px rgba(26, 106, 255, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .liquid-glass::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .cosmic-bg {
+            background: radial-gradient(circle at 50% 50%, #161e2d 0%, #0f1623 100%);
+        }
+        .glow-text {
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 overflow-x-hidden">
+<div class="fixed top-0 left-0 w-full z-50 px-4 py-4 flex justify-center">
+<nav class="glass-navbar max-w-6xl w-full rounded-full px-8 py-3 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white">auto_awesome</span>
+</div>
+<span class="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">alithea.AI</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Platform</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Solutions</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">API</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Pricing</a>
+</div>
+<div class="flex items-center gap-3">
+<button class="text-sm font-semibold px-4 py-2 hover:text-primary transition-colors">Login</button>
+<button class="liquid-glass text-white text-sm font-bold px-6 py-2 rounded-full">
+                    Get Started
+                </button>
+</div>
+</nav>
+</div>
+<main class="relative pt-32 pb-20 px-6 cosmic-bg min-h-screen">
+<div class="absolute top-20 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-20 right-1/4 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[150px]"></div>
+<section class="max-w-6xl mx-auto text-center relative z-10">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold mb-8">
+<span class="material-symbols-outlined text-sm">verified</span>
+                V3.0 NEURAL ENGINE IS NOW LIVE
+            </div>
+<h1 class="text-5xl md:text-7xl font-black mb-8 leading-[1.1] text-slate-900 dark:text-white glow-text">
+                Detect AI-Generated <br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-300">Content with Precision</span>
+</h1>
+<p class="text-slate-600 dark:text-slate-400 text-lg md:text-xl max-w-2xl mx-auto mb-12 leading-relaxed">
+                Unveil the truth behind digital content with our high-end, futuristic detection engine powered by advanced cosmic neural networks.
+            </p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+<button class="liquid-glass text-white px-8 py-4 rounded-xl font-bold text-lg w-full sm:w-auto flex items-center justify-center gap-2 group">
+                    Start Free Trial
+                    <span class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
+</button>
+<button class="glass-card px-8 py-4 rounded-xl font-bold text-lg w-full sm:w-auto hover:bg-primary/10 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">play_circle</span>
+                    Watch Demo
+                </button>
+</div>
+<div class="mt-20 relative">
+<div class="glass-card rounded-2xl p-4 overflow-hidden shadow-2xl shadow-primary/20">
+<div class="bg-background-dark rounded-xl h-[400px] md:h-[500px] w-full flex items-center justify-center bg-cover bg-center" data-alt="Futuristic data analysis dashboard with glowing blue nodes" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAiHkse33zz3pvnREpqWz-abxkKuFAgCooVDk7B4HgtRhYfbsp639MlB_sx_yIVaVVF4k39BtmmZ49YJqyexZVi4ETAbaVZYVdkwhCQT7Fnt-NsiPe4qUUb0Xaihs8-uA6Kb1td7-rZrb5gM35Qrff7LzrSO54CiOwwqcgMLVM_kZ2mj561p4KHNj6Uv7YIBj5AhUk6IVxmgumeUvKnI_Bt2Mz7y_KJDczcbntCVZcX42Xn8A-d3kXNaLPfNp08piFHnALpy-V55tA')">
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-transparent to-transparent"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="max-w-6xl mx-auto mt-40">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+<div>
+<h2 class="text-3xl md:text-4xl font-bold mb-4 text-slate-900 dark:text-white">Advanced Detection Suite</h2>
+<p class="text-slate-600 dark:text-slate-400">Empower your team with tools designed for the next era of digital integrity.</p>
+</div>
+<button class="text-primary font-bold flex items-center gap-2 hover:gap-3 transition-all">
+                    View all capabilities <span class="material-symbols-outlined">east</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="glass-card p-8 rounded-2xl group hover:border-primary transition-all">
+<div class="size-14 rounded-xl bg-primary/20 flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-all shadow-[0_0_20px_rgba(26,106,255,0.3)]">
+<span class="material-symbols-outlined text-3xl">description</span>
+</div>
+<h3 class="text-xl font-bold mb-3 text-slate-900 dark:text-white">Text Analysis</h3>
+<p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Translucent glass-backed engine that identifies synthetic syntax with neon precision across 40+ languages.
+                    </p>
+</div>
+<div class="glass-card p-8 rounded-2xl group hover:border-primary transition-all">
+<div class="size-14 rounded-xl bg-primary/20 flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-all shadow-[0_0_20px_rgba(26,106,255,0.3)]">
+<span class="material-symbols-outlined text-3xl">image</span>
+</div>
+<h3 class="text-xl font-bold mb-3 text-slate-900 dark:text-white">Image Forensics</h3>
+<p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Neon blue glow highlighting anomalies in GAN-generated visual assets and deepfake manipulations.
+                    </p>
+</div>
+<div class="glass-card p-8 rounded-2xl group hover:border-primary transition-all">
+<div class="size-14 rounded-xl bg-primary/20 flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-all shadow-[0_0_20px_rgba(26,106,255,0.3)]">
+<span class="material-symbols-outlined text-3xl">record_voice_over</span>
+</div>
+<h3 class="text-xl font-bold mb-3 text-slate-900 dark:text-white">Audio Deepfake</h3>
+<p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Crystal clear detection of AI-cloned voices and synthetic speech patterns using spectral frequency analysis.
+                    </p>
+</div>
+</div>
+</section>
+<section class="max-w-6xl mx-auto mt-40">
+<div class="text-center mb-16">
+<h2 class="text-3xl md:text-5xl font-bold mb-4 text-slate-900 dark:text-white">Scalable Truth for Everyone</h2>
+<p class="text-slate-600 dark:text-slate-400 max-w-xl mx-auto">Choose the plan that fits your detection needs, from individual research to enterprise-grade verification.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="glass-card p-8 rounded-3xl flex flex-col h-full border-primary/10">
+<div class="mb-8">
+<h4 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Nebula</h4>
+<div class="flex items-baseline gap-1 mb-4">
+<span class="text-4xl font-black text-slate-900 dark:text-white">$0</span>
+<span class="text-slate-500 font-medium">/mo</span>
+</div>
+<p class="text-sm text-slate-500">Perfect for casual verification and students.</p>
+</div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-center gap-3 text-sm font-medium">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                            5 Scans per day
+                        </li>
+<li class="flex items-center gap-3 text-sm font-medium">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                            Basic text detection
+                        </li>
+<li class="flex items-center gap-3 text-sm font-medium">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                            Community support
+                        </li>
+</ul>
+<button class="w-full py-4 rounded-xl border border-primary/30 font-bold hover:bg-primary/10 transition-colors">Start Free</button>
+</div>
+<div class="glass-card p-8 rounded-3xl flex flex-col h-full border-primary relative overflow-hidden bg-primary/10">
+<div class="absolute top-0 right-0 bg-primary text-white px-4 py-1 text-xs font-bold rounded-bl-xl">MOST POPULAR</div>
+<div class="mb-8">
+<h4 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Galaxy</h4>
+<div class="flex items-baseline gap-1 mb-4">
+<span class="text-4xl font-black text-slate-900 dark:text-white">$49</span>
+<span class="text-slate-500 font-medium">/mo</span>
+</div>
+<p class="text-sm text-slate-500">For power users and content creators.</p>
+</div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-center gap-3 text-sm font-medium">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                            Unlimited Scans
+                        </li>
+<li class="flex items-center gap-3 text-sm font-medium">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                            Priority GPU access
+                        </li>
+<li class="flex items-center gap-3 text-sm font-medium">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                            Full Image &amp; Audio Suite
+                        </li>
+<li class="flex items-center gap-3 text-sm font-medium">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                            History Dashboard
+                        </li>
+</ul>
+<button class="liquid-glass text-white w-full py-4 rounded-xl font-bold">Get Pro Now</button>
+</div>
+<div class="glass-card p-8 rounded-3xl flex flex-col h-full border-primary/10">
+<div class="mb-8">
+<h4 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Universal</h4>
+<div class="flex items-baseline gap-1 mb-4">
+<span class="text-4xl font-black text-slate-900 dark:text-white">$199</span>
+<span class="text-slate-500 font-medium">/mo</span>
+</div>
+<p class="text-sm text-slate-500">Enterprise security and compliance.</p>
+</div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-center gap-3 text-sm font-medium">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                            White-labeling options
+                        </li>
+<li class="flex items-center gap-3 text-sm font-medium">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                            Dedicated Neural Nodes
+                        </li>
+<li class="flex items-center gap-3 text-sm font-medium">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+                            SLA &amp; 24/7 Support
+                        </li>
+</ul>
+<button class="w-full py-4 rounded-xl border border-primary/30 font-bold hover:bg-primary/10 transition-colors">Contact Sales</button>
+</div>
+</div>
+</section>
+<section class="max-w-6xl mx-auto mt-40">
+<div class="liquid-glass rounded-[2.5rem] p-12 md:p-20 text-center relative overflow-hidden">
+<div class="relative z-10">
+<h2 class="text-4xl md:text-6xl font-black text-white mb-8">Ready to define the future of truth?</h2>
+<p class="text-blue-100 text-lg md:text-xl max-w-2xl mx-auto mb-12">
+                        Join 50,000+ companies using alithea.AI to secure their digital borders.
+                    </p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+<button class="bg-white text-primary px-10 py-5 rounded-2xl font-black text-xl hover:scale-105 transition-transform">
+                            Create Free Account
+                        </button>
+<button class="bg-primary/20 backdrop-blur-md text-white border border-white/20 px-10 py-5 rounded-2xl font-bold text-xl hover:bg-primary/30 transition-colors">
+                            Schedule Demo
+                        </button>
+</div>
+</div>
+<div class="absolute -top-24 -left-24 w-96 h-96 bg-white/10 rounded-full blur-[80px]"></div>
+<div class="absolute -bottom-24 -right-24 w-96 h-96 bg-blue-400/20 rounded-full blur-[80px]"></div>
+</div>
+</section>
+</main>
+<footer class="bg-background-light dark:bg-[#0a0f18] border-t border-primary/10 py-20 px-6">
+<div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-12">
+<div class="col-span-2">
+<div class="flex items-center gap-2 mb-6">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm">auto_awesome</span>
+</div>
+<span class="text-xl font-bold tracking-tight">alithea.AI</span>
+</div>
+<p class="text-slate-500 text-sm max-w-xs leading-relaxed">
+                    Protecting digital integrity through advanced neural network forensics. The cosmic standard for AI detection.
+                </p>
+</div>
+<div>
+<h5 class="font-bold mb-6">Product</h5>
+<ul class="space-y-4 text-sm text-slate-500">
+<li><a class="hover:text-primary transition-colors" href="#">Features</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Pricing</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">API Docs</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Enterprise</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold mb-6">Company</h5>
+<ul class="space-y-4 text-sm text-slate-500">
+<li><a class="hover:text-primary transition-colors" href="#">About Us</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Careers</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Contact</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Security</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold mb-6">Legal</h5>
+<ul class="space-y-4 text-sm text-slate-500">
+<li><a class="hover:text-primary transition-colors" href="#">Privacy</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Terms</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Cookie Policy</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold mb-6">Social</h5>
+<ul class="space-y-4 text-sm text-slate-500">
+<li><a class="hover:text-primary transition-colors" href="#">Twitter</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">LinkedIn</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">GitHub</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-6xl mx-auto mt-20 pt-8 border-t border-primary/5 text-center text-slate-500 text-sm">
+            © 2024 alithea.AI Inc. All rights reserved. Powered by Universal Neural Nodes.
+        </div>
+</footer>
+</body></html>
