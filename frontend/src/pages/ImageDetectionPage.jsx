@@ -1,11 +1,9 @@
 import React, { useState } from "react";
-
-/**
- * Image Detection Page
- * Analyze images for AI-generated content
- */
+import { useTheme } from "../context/ThemeContext";
+import { LiquidButton } from "../components/buttons/LiquidButton";
 
 export default function ImageDetectionPage() {
+  const { isDarkMode } = useTheme();
   const [selectedFile, setSelectedFile] = useState(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [results, setResults] = useState(null);
@@ -27,7 +25,7 @@ export default function ImageDetectionPage() {
               className="w-full min-h-[400px] border-2 border-dashed border-primary/30 dark:border-primary/20 rounded-[1.5rem] bg-white/20 dark:bg-black/10 flex flex-col justify-center items-center p-10 text-center hover:bg-white/40 dark:hover:bg-black/20 transition-colors cursor-pointer group"
               onClick={handleSimulateAnalysis}
             >
-              <div className="size-20 bg-primary/10 rounded-full flex items-center justify-center text-primary mb-4 group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all shadow-lg group-hover:shadow-primary/30">
+              <div className="size-20 bg-primary/10 rounded-full flex items-center justify-center text-primary mb-4 group-hover:scale-105 group-hover:bg-primary group-hover:text-white transition-all shadow-lg group-hover:shadow-primary/30">
                 <span className="material-symbols-outlined text-4xl">
                   add_photo_alternate
                 </span>
@@ -39,13 +37,17 @@ export default function ImageDetectionPage() {
                 Upload a photo or artwork to analyze its likelihood of being
                 AI-generated. Supports PNG, JPEG, WEBP up to 20MB.
               </p>
-              <button className="mt-8 liquid-button px-6 py-2.5 text-white font-bold rounded-full text-sm shadow-md">
+              <LiquidButton
+                className={`mt-7 px-5 py-2 font-bold rounded-full text-xs shadow-md ${
+                  isDarkMode ? "text-white" : "text-slate-900"
+                }`}
+              >
                 Browse Files
-              </button>
+              </LiquidButton>
             </div>
           ) : isAnalyzing ? (
             <div className="w-full min-h-[400px] rounded-[1.5rem] bg-white/20 dark:bg-black/10 flex flex-col justify-center items-center p-10 text-center">
-              <div className="size-16 border-4 border-slate-200 dark:border-slate-800 border-t-primary rounded-full animate-spin mb-6"></div>
+              <div className="size-16 border-4 border-slate-200 dark:border-neutral-800 border-t-primary rounded-full animate-spin mb-6"></div>
               <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
                 Analyzing Image Patterns
               </h3>
@@ -105,7 +107,7 @@ export default function ImageDetectionPage() {
                         </span>
                         <span className="text-primary">94%</span>
                       </div>
-                      <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5 overflow-hidden">
+                      <div className="w-full bg-slate-200 dark:bg-neutral-700 rounded-full h-1.5 overflow-hidden">
                         <div
                           className="bg-primary h-1.5 rounded-full"
                           style={{ width: "94%" }}
@@ -119,7 +121,7 @@ export default function ImageDetectionPage() {
                         </span>
                         <span className="text-red-500">High</span>
                       </div>
-                      <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5 overflow-hidden">
+                      <div className="w-full bg-slate-200 dark:bg-neutral-700 rounded-full h-1.5 overflow-hidden">
                         <div
                           className="bg-red-500 h-1.5 rounded-full"
                           style={{ width: "85%" }}
@@ -133,7 +135,7 @@ export default function ImageDetectionPage() {
                         </span>
                         <span className="text-amber-500">Medium</span>
                       </div>
-                      <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5 overflow-hidden">
+                      <div className="w-full bg-slate-200 dark:bg-neutral-700 rounded-full h-1.5 overflow-hidden">
                         <div
                           className="bg-amber-500 h-1.5 rounded-full"
                           style={{ width: "60%" }}
@@ -143,12 +145,12 @@ export default function ImageDetectionPage() {
                   </div>
                 </div>
 
-                <button
+                <LiquidButton
                   onClick={() => setResults(null)}
-                  className="w-full py-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                  className="w-full py-3 rounded-xl text-slate-600 dark:text-slate-300 font-bold"
                 >
                   Analyze Another Image
-                </button>
+                </LiquidButton>
               </div>
             </div>
           )}

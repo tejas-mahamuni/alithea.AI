@@ -1,6 +1,9 @@
 /**
- * Utility function to merge class names
+ * Utility function to merge class names with Tailwind CSS support
  */
-export function cn(...classes: any[]) {
-  return classes.filter(Boolean).join(" ");
+import { clsx } from "clsx";
+import { twMerge } from "tailwind-merge";
+
+export function cn(...classes) {
+  return twMerge(clsx(classes));
 }

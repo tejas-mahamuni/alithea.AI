@@ -11,10 +11,10 @@ export default function Layout({ children, currentPage = "Dashboard" }) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-slate-50 dark:bg-slate-950 relative">
+    <div className="flex h-screen w-screen overflow-hidden bg-slate-50 dark:bg-black relative">
       {/* Animated Background Blobs */}
-      <div className="liquid-blob bg-primary w-[500px] h-[500px] top-[-10%] left-[-5%] rounded-full hidden lg:block"></div>
-      <div className="liquid-blob bg-blue-400 w-[400px] h-[400px] bottom-[10%] right-[-5%] rounded-full opacity-20 dark:opacity-10 hidden lg:block"></div>
+      <div className="liquid-blob bg-primary w-[450px] h-[450px] top-[-10%] left-[-5%] rounded-full hidden lg:block"></div>
+      <div className="liquid-blob bg-blue-400 w-[360px] h-[360px] bottom-[10%] right-[-5%] rounded-full opacity-20 dark:opacity-10 hidden lg:block"></div>
 
       {/* Floating Controls (top right) */}
       <FloatingControls />
